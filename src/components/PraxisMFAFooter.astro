@@ -1,4 +1,6 @@
 ---
+import CookieConsent from "./PraxisMFACookieConsent.astro";
+
 const testFormulare =
   import.meta.env.DEV &&
   import.meta.env.VERTRAGSANFRAGEN_SANDBOX_ENABLED === "true";
@@ -9,7 +11,11 @@ const testFormulare =
     <nav aria-label="Rechtliche Informationen">
       <a href="/impressum/">Impressum</a>
       <a href="/datenschutz/">Datenschutz</a>
-      <a href="/datenschutz/#cookies">Cookies</a>
+      <a href="/datenschutz/#cookies"
+         data-cookie-settings
+         aria-controls="praxismfa-cookie-consent">
+        Cookie-Einstellungen
+      </a>
       <a href="/agb/">AGB</a>
       <a href="/widerruf/">Widerruf</a>
       {testFormulare && (
@@ -30,6 +36,10 @@ const testFormulare =
     </p>
   </div>
 </footer>
+
+<CookieConsent />
+
+<script is:inline src="/scripts/praxismfa-cookie-consent.js"></script>
 
 <style>
   .praxismfa-legal-footer {
