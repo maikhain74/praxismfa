@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const title = "Neurologische Symptome erkennen";
 const description =
   "Lerne, neurologische Symptome wie Kopfschmerzen, Schwindel, Sensibilitäts- und Bewegungsstörungen strukturiert zu erfassen und Warnzeichen zu erkennen – verständlich für deine MFA-Ausbildung.";
@@ -15,7 +17,7 @@ const description =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
@@ -646,7 +648,8 @@ const description =
         </footer>
       </article>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

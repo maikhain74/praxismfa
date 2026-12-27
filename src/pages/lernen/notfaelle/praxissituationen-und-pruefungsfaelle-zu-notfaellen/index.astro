@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const pageTitle = "Praxissituationen und Prüfungsfälle zu Notfällen | PraxisMFA";
 ---
@@ -356,7 +358,7 @@ const pageTitle = "Praxissituationen und Prüfungsfälle zu Notfällen | PraxisM
 </head>
 <body>
 <header class="site-header">
-  <a href="/" class="brand">PraxisMFA</a>
+  <a href="/" class="brand"><PraxisMFABrandLogo /></a>
   <nav>
     <a href="/lernen/">Lernen</a>
     <a href="/lernen/notfaelle/">Notfälle</a>
@@ -1000,5 +1002,6 @@ const pageTitle = "Praxissituationen und Prüfungsfälle zu Notfällen | PraxisM
     <p><a href="/lernen/notfaelle/" style="color: #E67E22; font-weight: 700; text-decoration: none;">← Zurück zur Fachwelt 07 – Notfälle</a></p>
   </section>
 </main>
+  <PraxisMFAFooter />
 </body>
 </html>

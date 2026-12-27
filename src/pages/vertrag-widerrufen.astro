@@ -1,0 +1,19 @@
+---
+import LegalLayout from "../layouts/PraxisMFALegalLayout.astro";
+import VertragsanfrageFormular from "../components/VertragsanfrageFormular.astro";
+import { sandboxEnabled } from "../lib/vertragsanfragen-sandbox-config";
+
+export const prerender = false;
+
+if (!sandboxEnabled()) {
+  return new Response("Nicht verfügbar", { status: 404 });
+}
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("Referrer-Policy", "no-referrer");
+Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+---
+
+<LegalLayout title="Vertrag widerrufen">
+  <VertragsanfrageFormular art="widerruf" />
+</LegalLayout>

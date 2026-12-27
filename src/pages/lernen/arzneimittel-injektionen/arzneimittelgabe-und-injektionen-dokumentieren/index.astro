@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Arzneimittelgabe und Injektionen dokumentieren";
 const description = "Lerne, Arzneimittelgaben, Injektionen und Impfungen vollst√§ndig, nachvollziehbar und sicher zu dokumentieren.";
 ---
@@ -359,7 +361,7 @@ const description = "Lerne, Arzneimittelgaben, Injektionen und Impfungen vollst√
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -796,5 +798,6 @@ const description = "Lerne, Arzneimittelgaben, Injektionen und Impfungen vollst√
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

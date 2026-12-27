@@ -1,4 +1,5 @@
 ---
+import PraxisMFAFooter from "../../components/PraxisMFAFooter.astro";
 const title = "Mein Konto";
 ---
 
@@ -28,6 +29,52 @@ const title = "Mein Konto";
           <p class="account-label">Angemeldet als</p>
           <p id="account-email" class="account-email"></p>
 
+
+          <section class="subscription-card" aria-labelledby="access-heading">
+            <h2 id="access-heading">Dein Zugang</h2>
+
+            <p id="access-status" class="access-status" aria-live="polite">
+              Abonnementstatus wird geladen.
+            </p>
+
+            <p id="access-description" class="access-description"></p>
+
+            <dl id="subscription-info" class="subscription-info" hidden>
+              <div id="subscription-price-row" hidden>
+                <dt>Abonnementpreis</dt>
+                <dd id="subscription-price"></dd>
+              </div>
+
+              <div>
+                <dt>Abrechnungsintervall</dt>
+                <dd id="subscription-interval"></dd>
+              </div>
+
+              <div>
+                <dt>Premium freigeschaltet bis</dt>
+                <dd id="subscription-end"></dd>
+              </div>
+
+              <div>
+                <dt>Verlängerung</dt>
+                <dd id="subscription-renewal"></dd>
+              </div>
+            </dl>
+
+            <a id="access-action" class="access-action" href="/premium/" hidden>
+              Premium entdecken
+            </a>
+            {import.meta.env.DEV && (
+              <div id="portal-controls" hidden>
+                <button id="manage-subscription" type="button">
+                  Abonnement verwalten
+                </button>
+                <p id="portal-message" role="status" hidden></p>
+              </div>
+            )}
+
+          </section>
+
           <button id="logout-button" type="button">
             Abmelden
           </button>
@@ -45,6 +92,148 @@ const title = "Mein Konto";
       const emailElement = document.querySelector("#account-email");
       const logoutButton = document.querySelector("#logout-button");
 
+
+      const accessStatus = document.getElementById("access-status");
+      const accessDescription = document.getElementById("access-description");
+      const subscriptionInfo = document.getElementById("subscription-info");
+      const priceRow = document.getElementById("subscription-price-row");
+      const price = document.getElementById("subscription-price");
+      const interval = document.getElementById("subscription-interval");
+      const periodEnd = document.getElementById("subscription-end");
+      const renewal = document.getElementById("subscription-renewal");
+      const accessAction = document.getElementById("access-action");
+
+      function showAccess(status, description, state, action = null) {
+        accessStatus.textContent = status;
+        accessStatus.dataset.state = state;
+        accessDescription.textContent = description;
+        subscriptionInfo.hidden = true;
+        priceRow.hidden = true;
+        accessAction.hidden = !action;
+
+        if (action) {
+          accessAction.textContent = action.text;
+          accessAction.setAttribute("href", action.href);
+        }
+      }
+
+      async function loadSubscription(userId) {
+        try {
+          const { data: role, error: roleError } = await supabase
+            .from("user_roles")
+            .select("role")
+            .eq("user_id", userId)
+            .maybeSingle();
+
+          if (roleError) throw roleError;
+
+          if (role?.role === "admin") {
+            showAccess(
+              "Administratorzugang",
+              "Du hast Vollzugriff auf alle freigegebenen Premiuminhalte und benötigst kein kostenpflichtiges Abonnement.",
+              "active",
+              { text: "Zu den Lerninhalten", href: "/lernen/" }
+            );
+            return;
+          }
+
+          const table = import.meta.env.DEV
+            ? "subscriptions_sandbox"
+            : "subscriptions";
+
+          const { data, error } = await supabase
+            .from(table)
+            .select("status, billing_interval, current_period_end, cancel_at_period_end")
+            .eq("user_id", userId)
+            .order("current_period_end", {
+              ascending: false,
+              nullsFirst: false
+            });
+
+          if (error) throw error;
+
+          const subscriptions = data || [];
+          if (import.meta.env.DEV) {
+            const portalControls = document.getElementById("portal-controls");
+
+            if (portalControls) {
+              portalControls.hidden = subscriptions.length === 0;
+            }
+          }
+
+
+          const active = subscriptions.find(item =>
+            item.status === "active" &&
+            new Date(item.current_period_end).getTime() > Date.now()
+          );
+
+          if (active) {
+            showAccess(
+              "Premium aktiv",
+              import.meta.env.DEV
+                ? "Dein Testabonnement wurde erfolgreich freigeschaltet."
+                : "Dein Premiumzugang ist freigeschaltet.",
+              "active",
+              { text: "Zu den Lerninhalten", href: "/lernen/" }
+            );
+
+            interval.textContent =
+              active.billing_interval === "yearly"
+                ? "Jährlich"
+                : "Monatlich";
+
+            periodEnd.textContent = new Intl.DateTimeFormat("de-DE", {
+              dateStyle: "long",
+              timeZone: "Europe/Berlin"
+            }).format(new Date(active.current_period_end));
+
+            renewal.textContent = active.cancel_at_period_end
+              ? "Gekündigt zum Laufzeitende"
+              : "Automatische Verlängerung vorgesehen";
+
+            if (
+              import.meta.env.DEV &&
+              active.billing_interval === "monthly"
+            ) {
+              price.textContent = "9,90 € / Monat (Testpreis)";
+              priceRow.hidden = false;
+            }
+
+            subscriptionInfo.hidden = false;
+            return;
+          }
+
+          const pending = subscriptions.find(item =>
+            ["incomplete", "trialing", "past_due", "unpaid", "active"]
+              .includes(item.status)
+          );
+
+          if (pending) {
+            showAccess(
+              "Abonnement noch nicht freigeschaltet",
+              "Die Zahlung ist noch offen oder der bezahlte Zeitraum ist abgelaufen.",
+              "pending"
+            );
+
+            return;
+          }
+
+          showAccess(
+            "Kostenloser Zugang",
+            "Du kannst die kostenlosen Lerninhalte von PraxisMFA nutzen.",
+            "free",
+            { text: "Premium entdecken", href: "/premium/" }
+          );
+
+        } catch {
+          showAccess(
+            "Status derzeit nicht verfügbar",
+            "Dein Abonnementstatus konnte nicht geladen werden. Bitte lade die Seite erneut.",
+            "error"
+          );
+        }
+      }
+
       async function loadAccount() {
         const { data, error } = await supabase.auth.getUser();
 
@@ -58,6 +247,7 @@ const title = "Mein Konto";
         emailElement.textContent = data.user.email || "Keine E-Mail-Adresse";
         message.textContent = "Du bist erfolgreich angemeldet.";
         details.hidden = false;
+        await loadSubscription(data.user.id);
       }
 
       logoutButton?.addEventListener("click", async () => {
@@ -79,8 +269,56 @@ const title = "Mein Konto";
       });
 
       loadAccount();
+    
+      const portalButton = document.getElementById("manage-subscription");
+      const portalMessage = document.getElementById("portal-message");
+
+      portalButton?.addEventListener("click", async () => {
+        if (!(portalButton instanceof HTMLButtonElement)) return;
+
+        portalButton.disabled = true;
+
+        if (portalMessage) {
+          portalMessage.hidden = false;
+          portalMessage.textContent = "Kundenportal wird geöffnet.";
+        }
+
+        try {
+          const response = await fetch("/api/kundenportal/", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { Accept: "application/json" }
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.portalUrl) {
+            throw new Error(data.error || "Kundenportal nicht verfügbar.");
+          }
+
+          const url = new URL(data.portalUrl);
+
+          if (
+            url.protocol !== "https:" ||
+            url.hostname !== "billing.stripe.com"
+          ) {
+            throw new Error("Ungültige Portaladresse.");
+          }
+
+          window.location.assign(url.href);
+
+        } catch (error) {
+          if (portalMessage) {
+            portalMessage.textContent =
+              error instanceof Error ? error.message : "Zugriff fehlgeschlagen.";
+          }
+          portalButton.disabled = false;
+        }
+      });
+
     </script>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>
@@ -148,6 +386,83 @@ const title = "Mein Konto";
     overflow-wrap: anywhere;
   }
 
+
+  .subscription-card {
+    margin-top: 26px;
+    padding: 20px;
+    background: #fffaf3;
+    border: 1px solid #f0e0ce;
+    border-radius: 12px;
+  }
+
+  .subscription-card h2 {
+    margin: 0 0 14px;
+    font-size: 19px;
+  }
+
+  .access-status {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: #f0e7dc;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .access-status[data-state="active"] {
+    background: #e5f5eb;
+    color: #176438;
+  }
+
+  .access-status[data-state="pending"] {
+    background: #fff0d9;
+    color: #955707;
+  }
+
+  .access-status[data-state="error"] {
+    background: #fcebea;
+    color: #a32621;
+  }
+
+  .access-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #665c51;
+  }
+
+  .subscription-info {
+    margin: 18px 0 0;
+  }
+
+  .subscription-info > div {
+    padding: 11px 0;
+    border-top: 1px solid #ebdfd2;
+  }
+
+  .subscription-info dt {
+    font-size: 13px;
+    color: #756b60;
+  }
+
+  .subscription-info dd {
+    margin: 5px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .access-action {
+    display: inline-block;
+    margin-top: 15px;
+    color: #a85612;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .access-action:hover {
+    text-decoration: underline;
+  }
+
   button {
     margin-top: 22px;
     width: 100%;
@@ -195,4 +510,22 @@ const title = "Mein Konto";
       font-size: 27px;
     }
   }
+
+  #manage-subscription {
+    background: #ffffff;
+    color: #a85612;
+    border: 1px solid #e67e22;
+    margin-top: 20px;
+  }
+
+  #manage-subscription:hover {
+    background: #fff0df;
+  }
+
+  #portal-message {
+    color: #665c51;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
 </style>

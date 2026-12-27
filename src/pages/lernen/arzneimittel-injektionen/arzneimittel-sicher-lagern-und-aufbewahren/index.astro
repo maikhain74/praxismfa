@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Arzneimittel sicher lagern und aufbewahren";
 const description =
   "Lerne sichere Arzneimittellagerung, Kühlkette, Verfalldaten, Anbruchfristen und Bestandskontrolle im MFA-Praxisalltag.";
@@ -14,7 +16,7 @@ const description =
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -225,7 +227,8 @@ const description =
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

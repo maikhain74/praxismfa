@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Grundlagen der Injektion und Injektionsarten";
 const description = "Lerne die Grundlagen der Injektion, die wichtigsten Injektionswege, anatomische Unterschiede und die Verantwortung der MFA kennen.";
 ---
@@ -359,7 +361,7 @@ const description = "Lerne die Grundlagen der Injektion, die wichtigsten Injekti
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -736,5 +738,6 @@ const description = "Lerne die Grundlagen der Injektion, die wichtigsten Injekti
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

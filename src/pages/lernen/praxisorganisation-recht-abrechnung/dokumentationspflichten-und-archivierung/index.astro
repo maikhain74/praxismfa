@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Dokumentationspflichten und Archivierung | PraxisMFA";
 const description = "Digitale Behandlungsdokumentation rechtssicher führen, Änderungen nachvollziehbar korrigieren und Patientenunterlagen korrekt archivieren.";  
 ---
@@ -404,7 +406,7 @@ const description = "Digitale Behandlungsdokumentation rechtssicher führen, Än
 
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -683,5 +685,6 @@ const description = "Digitale Behandlungsdokumentation rechtssicher führen, Än
     </footer>
     </article>
   </main>
+  <PraxisMFAFooter />
 </body>
 </html>

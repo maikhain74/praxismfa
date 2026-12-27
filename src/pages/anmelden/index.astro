@@ -1,4 +1,5 @@
 ---
+import PraxisMFAFooter from "../../components/PraxisMFAFooter.astro";
 const title = "Anmelden | PraxisMFA";
 const description = "Melde dich bei PraxisMFA an und verwalte deinen Lernzugang.";
 ---
@@ -131,7 +132,9 @@ const description = "Melde dich bei PraxisMFA an und verwalte deinen Lernzugang.
             email,
             {
               redirectTo:
-                "https://praxismfa.de/passwort-zuruecksetzen/",
+                import.meta.env.DEV
+                ? new URL("/passwort-zuruecksetzen/", window.location.origin).href
+                : "https://praxismfa.de/passwort-zuruecksetzen/",
             }
           );
 
@@ -226,7 +229,8 @@ const description = "Melde dich bei PraxisMFA an und verwalte deinen Lernzugang.
       });
 
     </script>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

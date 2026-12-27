@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Grundlagen der medizinischen Abrechnung | PraxisMFA";
 const description = "Lerne die Grundlagen der medizinischen Leistungsabrechnung, digitale Leistungserfassung, Abrechnungsvoraussetzungen und typische Fehler kennen.";
 ---
@@ -397,7 +399,7 @@ const description = "Lerne die Grundlagen der medizinischen Leistungsabrechnung,
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -695,5 +697,6 @@ const description = "Lerne die Grundlagen der medizinischen Leistungsabrechnung,
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

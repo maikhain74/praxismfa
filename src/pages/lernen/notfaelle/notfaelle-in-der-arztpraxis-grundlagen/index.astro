@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Notfälle in der Arztpraxis: Grundlagen";
 const description = "Lerne, medizinische Notfälle und Zwischenfälle in der Arztpraxis zu unterscheiden, Risiken vorzubeugen und als MFA sicher erste Schritte einzuleiten.";
 ---
@@ -358,7 +360,7 @@ const description = "Lerne, medizinische Notfälle und Zwischenfälle in der Arz
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -769,5 +771,6 @@ const description = "Lerne, medizinische Notfälle und Zwischenfälle in der Arz
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

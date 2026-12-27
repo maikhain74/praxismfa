@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Ausbildung, Arbeitsrecht und Berufspflichten | PraxisMFA";
 const description = "MFA-Lektion über Ausbildungsvertrag, Rechte und Pflichten, Berufsschule, Arbeitszeit, Jugendarbeitsschutz, Urlaub und berufliche Verantwortung.";
 ---
@@ -399,7 +401,7 @@ const description = "MFA-Lektion über Ausbildungsvertrag, Rechte und Pflichten,
 </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -880,5 +882,6 @@ const description = "MFA-Lektion über Ausbildungsvertrag, Rechte und Pflichten,
         </a>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

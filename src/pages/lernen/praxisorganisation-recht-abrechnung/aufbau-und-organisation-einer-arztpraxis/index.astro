@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Aufbau und Organisation einer Arztpraxis";
 const description = "PraxisMFA: Praxisformen, Organisationsstruktur, Aufgabenverteilung und Zusammenarbeit in der Arztpraxis verstehen.";
 ---
@@ -375,7 +377,7 @@ const description = "PraxisMFA: Praxisformen, Organisationsstruktur, Aufgabenver
 </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -608,5 +610,6 @@ const description = "PraxisMFA: Praxisformen, Organisationsstruktur, Aufgabenver
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

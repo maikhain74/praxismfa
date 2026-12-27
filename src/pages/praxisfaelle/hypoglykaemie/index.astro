@@ -1,6 +1,14 @@
 ---
+import PraxisMFAFooter from "../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../components/PraxisMFABrandLogo.astro";
 import PraxisfallEngine from "../../../components/praxisfaelle/PraxisfallEngine.astro";
 import { hypoglykaemie } from "../../../lib/praxisfaelle/hypoglykaemie.js";
+
+export const prerender = false;
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect("/praxis/", 302);
+}
 
 const title = "Wiederkehrende Hypoglykämie";
 const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: Wiederkehrende Hypoglykämie bei einer Patientin mit Diabetes mellitus Typ 2.";
@@ -17,7 +25,7 @@ const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: 
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen/">Lernen</a>
@@ -35,7 +43,8 @@ const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: 
 
       <PraxisfallEngine fall={hypoglykaemie} />
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

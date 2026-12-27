@@ -1,0 +1,92 @@
+---
+import PraxisMFAFooter from "../components/PraxisMFAFooter.astro";
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | PraxisMFA</title>
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="PraxisMFA Startseite">
+        <img src="/images/praxismfa-logo-header.png" alt="PraxisMFA" />
+      </a>
+    </header>
+    <main>
+      <slot />
+      <a class="back-link" href="/">Zur Startseite</a>
+    </main>
+    <PraxisMFAFooter />
+</body>
+</html>
+
+<style>
+  :global(body) {
+    margin: 0;
+    background: #fffaf3;
+    color: #302a24;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+  }
+
+  header {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 24px;
+  }
+
+  header img {
+    width: 205px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  main {
+    box-sizing: border-box;
+    max-width: 900px;
+    margin: 25px auto 60px;
+    padding: 36px;
+    background: #ffffff;
+    border: 1px solid #f0e0ce;
+    border-radius: 20px;
+  }
+
+  main :global(h1) {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.2;
+    margin: 0 0 28px;
+  }
+
+  main :global(h2) {
+    margin-top: 32px;
+    line-height: 1.4;
+  }
+
+  main :global(a) {
+    color: #a85612;
+    overflow-wrap: anywhere;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 30px;
+    font-weight: 700;
+    color: #a85612;
+  }
+
+  @media (max-width: 960px) {
+    main {
+      margin: 15px 20px 40px;
+      padding: 26px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    header img {
+      width: 145px;
+    }
+  }
+</style>

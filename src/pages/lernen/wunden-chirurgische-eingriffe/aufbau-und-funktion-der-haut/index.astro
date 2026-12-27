@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Aufbau und Funktion der Haut";
 const description = "Die drei Hautschichten und ihre Bedeutung für Hautschutz, Verletzungen und Wundversorgung – verständlich erklärt für MFA.";
 ---
@@ -357,7 +359,7 @@ const description = "Die drei Hautschichten und ihre Bedeutung für Hautschutz, 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -572,5 +574,6 @@ const description = "Die drei Hautschichten und ihre Bedeutung für Hautschutz, 
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

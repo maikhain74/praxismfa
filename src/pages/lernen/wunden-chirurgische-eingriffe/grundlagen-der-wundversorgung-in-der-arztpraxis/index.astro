@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Grundlagen der Wundversorgung in der Arztpraxis";
 const description = "Grundlagen der Wundversorgung für MFA: Aufgaben, Hygiene, Beobachtung, Assistenz und Dokumentation.";
 ---
@@ -357,7 +359,7 @@ const description = "Grundlagen der Wundversorgung für MFA: Aufgaben, Hygiene, 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -571,5 +573,6 @@ const description = "Grundlagen der Wundversorgung für MFA: Aufgaben, Hygiene, 
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

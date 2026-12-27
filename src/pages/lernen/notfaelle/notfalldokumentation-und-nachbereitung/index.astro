@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const pageTitle = "Notfalldokumentation und Nachbereitung | PraxisMFA";
 ---
@@ -356,7 +358,7 @@ const pageTitle = "Notfalldokumentation und Nachbereitung | PraxisMFA";
 </head>
 <body>
 <header class="site-header">
-  <a href="/" class="brand">PraxisMFA</a>
+  <a href="/" class="brand"><PraxisMFABrandLogo /></a>
   <nav>
     <a href="/lernen/">Lernen</a>
     <a href="/lernen/notfaelle/">Notfälle</a>
@@ -1207,5 +1209,6 @@ const pageTitle = "Notfalldokumentation und Nachbereitung | PraxisMFA";
     <p>In Lektion 20 wendest du dein Wissen aus der Fachwelt Notfälle auf komplexe Praxissituationen an. Du analysierst Notfallverläufe, begründest deine Entscheidungen und trainierst typische Prüfungsaufgaben.</p>
   </section>
 </main>
+  <PraxisMFAFooter />
 </body>
 </html>

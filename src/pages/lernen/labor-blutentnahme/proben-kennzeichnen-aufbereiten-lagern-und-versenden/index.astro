@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Proben kennzeichnen, aufbereiten, lagern und versenden";
 const description = "Laborproben sicher identifizieren, aufbereiten, lagern und transportieren sowie präanalytische Fehler vermeiden.";
 ---
@@ -6,7 +8,7 @@ const description = "Laborproben sicher identifizieren, aufbereiten, lagern und 
 <html lang="de">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><title>{title} | PraxisMFA</title></head>
 <body>
-<header class="site-header"><a class="brand" href="/">PraxisMFA</a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><PraxisMFABrandLogo /></a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
 <main><a class="back-link" href="/lernen/labor-blutentnahme">← Zurück zu Labor &amp; Blutentnahme</a>
 <article class="lesson"><header class="lesson-hero"><p class="eyebrow">Labor &amp; Blutentnahme · Lektion 11</p><h1>Proben kennzeichnen, aufbereiten, lagern und versenden</h1><p class="lead">Die Laborarbeit endet nicht mit der Probenentnahme. Erst wenn eine Probe richtig gekennzeichnet, aufbereitet, gelagert und sicher ins Labor transportiert wurde, kann daraus ein zuverlässiges Untersuchungsergebnis entstehen.</p><div class="goal"><p class="goal-label">Nach dieser Lektion kannst du</p><p>Proben eindeutig zuordnen, grundlegende Schritte der Aufbereitung und Zentrifugation erklären, Lagerungs- und Transportvorgaben beachten und typische präanalytische Fehler erkennen.</p></div></header>
 <section class="content-section">
@@ -92,6 +94,7 @@ const description = "Laborproben sicher identifizieren, aufbereiten, lagern und 
 </section>
 <footer class="next-lesson"><p class="eyebrow">Als Nächstes</p><h2>Laborgeräte und Qualitätskontrolle</h2><p>In der nächsten Lektion lernst du, wie Laborgeräte sicher eingesetzt werden und wie interne Qualitätskontrollen die Zuverlässigkeit von Untersuchungen unterstützen.</p></footer>
 </article></main>
+  <PraxisMFAFooter />
 </body>
 </html>
 

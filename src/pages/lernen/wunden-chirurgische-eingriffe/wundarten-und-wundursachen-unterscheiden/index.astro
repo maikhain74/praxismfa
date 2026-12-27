@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Wundarten und Wundursachen unterscheiden";
 const description = "Schnitt-, Stich-, Schürf-, Riss-, Quetsch- und Bisswunden erkennen und wichtige Risiken für die MFA-Praxis verstehen.";
 ---
@@ -357,7 +359,7 @@ const description = "Schnitt-, Stich-, Schürf-, Riss-, Quetsch- und Bisswunden 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -586,5 +588,6 @@ const description = "Schnitt-, Stich-, Schürf-, Riss-, Quetsch- und Bisswunden 
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

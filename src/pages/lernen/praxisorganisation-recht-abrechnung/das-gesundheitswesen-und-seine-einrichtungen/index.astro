@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Das Gesundheitswesen und seine Einrichtungen | PraxisMFA";
 const description = "MFA-Lektion: Aufbau des deutschen Gesundheitswesens, Patientenwege, Hausarztzentrierte Versorgung und Zusammenarbeit von Versorgungseinrichtungen verstehen.";
 ---
@@ -399,7 +401,7 @@ const description = "MFA-Lektion: Aufbau des deutschen Gesundheitswesens, Patien
 </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -798,5 +800,6 @@ const description = "MFA-Lektion: Aufbau des deutschen Gesundheitswesens, Patien
         </a>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

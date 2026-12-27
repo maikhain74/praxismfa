@@ -1,0 +1,392 @@
+---
+import PraxisMFAFooter from "../../components/PraxisMFAFooter.astro";
+const title = "Praxisfälle | PraxisMFA";
+const description =
+  "Trainiere realistische Situationen aus der Arztpraxis mit interaktiven Praxisfällen für Medizinische Fachangestellte.";
+
+const cases = [
+  {
+    title: "Plötzlicher Schwindel und Kreislaufbeschwerden",
+    category: "Notfälle und Diagnostik",
+    description:
+      "Eine Patientin entwickelt plötzlich Schwindel und Kreislaufbeschwerden. Erfasse die Situation, beurteile deine Handlungsmöglichkeiten und begründe deine Entscheidungen.",
+    image: "/images/praxisfall-01-schwindel.png",
+    alt: "Illustration zum Praxisfall Schwindel",
+    href: "/praxisfaelle/schwindel-notfall/",
+    draft: false
+  },
+  ...(import.meta.env.DEV ? [{
+    title: "Wiederkehrende Hypoglykämie",
+    category: "Diabetes mellitus",
+    description:
+      "Begleite eine Patientin mit Diabetes mellitus Typ 2 und setze dich mit wiederkehrenden Unterzuckerungen im Praxisalltag auseinander.",
+    image: "/images/fachwelten/vitalzeichen-diagnostik.png",
+    alt: "Fachwelt Vitalzeichen und Diagnostik",
+    href: "/praxisfaelle/hypoglykaemie/",
+    draft: true
+  }] : [])
+];
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navigation" aria-label="Hauptnavigation">
+        <a class="logo" href="/" aria-label="PraxisMFA Startseite">
+          <img src="/images/praxismfa-logo-header.png" alt="PraxisMFA" />
+        </a>
+
+        <div class="nav-links">
+          <a href="/lernen/">Lernen</a>
+          <a href="/praxis/" aria-current="page">Praxis</a>
+          <span class="pending" title="In Entwicklung">Prüfung</span>
+          <span class="pending" title="In Entwicklung">Lernkarten</span>
+          <a class="premium-link" href="/premium/">Premium</a>
+          <a href="/konto/">Konto</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <a class="back-link" href="/">← Zurück zur Startseite</a>
+
+      <section class="hero">
+        <p class="eyebrow">Praxisfälle für MFA</p>
+        <h1>Vom Wissen zum Handeln.</h1>
+        <p class="intro">
+          Trainiere typische Situationen aus der Arztpraxis.
+          Beobachte, entscheide und begründe dein Vorgehen.
+          So verbindest du dein Fachwissen mit dem Berufsalltag.
+        </p>
+
+        <div class="principle">
+          <span>Situation erfassen</span>
+          <span aria-hidden="true">→</span>
+          <span>Entscheidung treffen</span>
+          <span aria-hidden="true">→</span>
+          <span>Handlung begründen</span>
+        </div>
+      </section>
+
+      <section class="cases" aria-labelledby="cases-heading">
+        <h2 id="cases-heading">Wähle deinen Praxisfall</h2>
+
+        <div class="case-grid">
+          {cases.map(item => (
+            <article class="case-card">
+              <a href={item.href} tabindex="-1" aria-hidden="true">
+                <img
+                  class="case-image"
+                  src={item.image}
+                  alt=""
+                  loading="lazy"
+                />
+              </a>
+
+              <div class="case-content">
+                <p class="category">{item.category}</p>
+
+                {item.draft && (
+                  <p class="draft">Lokale Vorschau · Prüfung offen</p>
+                )}
+
+                <h3>{item.title}</h3>
+                <p class="case-description">{item.description}</p>
+
+                <a class="case-button" href={item.href}>
+                  {item.draft ? "Entwurf ansehen" : "Praxisfall starten"}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="learning-link">
+        <div>
+          <h2>Fachwissen vertiefen</h2>
+          <p>Wiederhole die passenden Grundlagen in unseren Lernwelten.</p>
+        </div>
+        <a href="/lernen/">Zu den Lernwelten →</a>
+      </section>
+    </main>
+
+    <footer>
+      <a href="/">PraxisMFA</a>
+    </footer>
+    <PraxisMFAFooter />
+</body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #fcf8f3;
+    color: #302923;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline: 3px solid #d56d15;
+    outline-offset: 4px;
+  }
+
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid #f0dfcf;
+  }
+
+  .navigation {
+    max-width: 1180px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .logo img {
+    display: block;
+    width: 205px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .nav-links a[aria-current="page"] {
+    color: #d56d15;
+  }
+
+  .pending {
+    color: #938980;
+  }
+
+  .premium-link {
+    background: #e67e22;
+    color: #fff;
+    padding: 8px 19px;
+    border-radius: 24px;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 40px 24px 70px;
+  }
+
+  .back-link {
+    color: #ad5411;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .hero {
+    padding: 36px 0 42px;
+  }
+
+  .eyebrow, .category {
+    color: #b65b14;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.12;
+    margin: 10px 0 20px;
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0 0 24px;
+  }
+
+  h3 {
+    font-size: 24px;
+    line-height: 1.28;
+    margin: 8px 0 12px;
+  }
+
+  .intro {
+    color: #66594f;
+    max-width: 720px;
+    margin: 0 0 25px;
+    font-size: 18px;
+  }
+
+  .principle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: #fff1df;
+    border: 1px solid #f1d8bb;
+    border-radius: 12px;
+    padding: 15px 20px;
+    width: fit-content;
+    font-weight: 700;
+    color: #8d4715;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #f0dfcf;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(87, 53, 26, 0.06);
+  }
+
+  .case-image {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .case-content {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .category {
+    margin: 0 0 6px;
+  }
+
+  .case-description {
+    color: #66594f;
+    margin: 0 0 24px;
+  }
+
+  .draft {
+    font-size: 13px;
+    color: #78531f;
+    background: #fff1df;
+    border-radius: 6px;
+    padding: 6px 10px;
+    align-self: flex-start;
+    margin: 4px 0 10px;
+  }
+
+  .case-button {
+    margin-top: auto;
+    background: #e67e22;
+    color: #fff;
+    font-weight: 700;
+    padding: 13px 18px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .case-button:hover, .premium-link:hover {
+    background: #c96817;
+  }
+
+  .learning-link {
+    margin-top: 40px;
+    padding: 24px;
+    border: 1px solid #f0dfcf;
+    border-radius: 14px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .learning-link h2 {
+    font-size: 21px;
+    margin: 0;
+  }
+
+  .learning-link p {
+    margin: 5px 0 0;
+    color: #66594f;
+  }
+
+  .learning-link a {
+    font-weight: 700;
+    color: #ad5411;
+  }
+
+  footer {
+    text-align: center;
+    border-top: 1px solid #f0dfcf;
+    padding: 26px;
+    color: #66594f;
+    font-size: 14px;
+  }
+
+  @media (max-width: 700px) {
+    .navigation {
+      align-items: flex-start;
+      padding: 16px 20px;
+    }
+
+    .nav-links {
+      gap: 12px 16px;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 25px 20px 50px;
+    }
+
+    .case-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .case-content {
+      padding: 20px;
+    }
+
+    .principle {
+      font-size: 14px;
+      gap: 8px;
+    }
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Rechtliche Grundlagen der Patientenversorgung | PraxisMFA";
 const description = "MFA-Lektion über Patientenrechte, Einwilligungsfähigkeit, Minderjährige, Behandlungsablehnung, Patientenverfügung, Akteneinsicht und Haftung.";
 ---
@@ -400,7 +402,7 @@ const description = "MFA-Lektion über Patientenrechte, Einwilligungsfähigkeit,
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -928,5 +930,6 @@ const description = "MFA-Lektion über Patientenrechte, Einwilligungsfähigkeit,
         </a>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

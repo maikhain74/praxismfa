@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Laborgeräte und Qualitätskontrolle";
 const description = "Laborgeräte sicher bedienen, interne Qualitätskontrollen durchführen und bei auffälligen Kontrollwerten richtig handeln.";
 ---
@@ -6,7 +8,7 @@ const description = "Laborgeräte sicher bedienen, interne Qualitätskontrollen 
 <html lang="de">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><title>{title} | PraxisMFA</title></head>
 <body>
-<header class="site-header"><a class="brand" href="/">PraxisMFA</a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><PraxisMFABrandLogo /></a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
 <main><a class="back-link" href="/lernen/labor-blutentnahme">← Zurück zu Labor &amp; Blutentnahme</a>
 <article class="lesson"><header class="lesson-hero"><p class="eyebrow">Labor &amp; Blutentnahme · Lektion 12</p><h1>Laborgeräte und Qualitätskontrolle</h1><p class="lead">Ein Messgerät kann nur dann zuverlässige Ergebnisse liefern, wenn es korrekt bedient und kontrolliert wird. Du lernst, wie du Geräte sicher einsetzt, Qualitätskontrollen einordnest und bei Abweichungen richtig handelst.</p><div class="goal"><p class="goal-label">Nach dieser Lektion kannst du</p><p>typische Laborgeräte nennen, interne und externe Qualitätssicherung unterscheiden, Kontrollmessungen erklären, Fehler erkennen und sichere Maßnahmen bei auffälligen Kontrollergebnissen beschreiben.</p></div></header>
 <section class="content-section">
@@ -92,6 +94,7 @@ const description = "Laborgeräte sicher bedienen, interne Qualitätskontrollen 
 </section>
 <footer class="next-lesson"><p class="eyebrow">Als Nächstes</p><h2>Laborergebnisse dokumentieren und sicher weiterleiten</h2><p>In der nächsten Lektion lernst du, wie Laborbefunde korrekt zugeordnet, dokumentiert und entsprechend ihrer Dringlichkeit an die zuständige Person weitergegeben werden.</p></footer>
 </article></main>
+  <PraxisMFAFooter />
 </body>
 </html>
 

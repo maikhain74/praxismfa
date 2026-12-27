@@ -15,7 +15,8 @@
     "@astrojs/vercel": "^11.0.22",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
-    "astro": "^7.3.2"
+    "astro": "^7.3.2",
+    "stripe": "23.4.0"
   },
   "allowScripts": {
     "esbuild": true

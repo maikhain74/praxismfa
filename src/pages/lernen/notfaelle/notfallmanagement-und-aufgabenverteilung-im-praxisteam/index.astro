@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const pageTitle = "Notfallmanagement und Aufgabenverteilung im Praxisteam | PraxisMFA";
 ---
@@ -356,7 +358,7 @@ const pageTitle = "Notfallmanagement und Aufgabenverteilung im Praxisteam | Prax
 </head>
 <body>
 <header class="site-header">
-  <a href="/" class="brand">PraxisMFA</a>
+  <a href="/" class="brand"><PraxisMFABrandLogo /></a>
   <nav>
     <a href="/lernen/">Lernen</a>
     <a href="/lernen/notfaelle/">Notfälle</a>
@@ -619,5 +621,6 @@ const pageTitle = "Notfallmanagement und Aufgabenverteilung im Praxisteam | Prax
     <p>In der nächsten Lektion lernst du, wie du Bewusstsein und Atmung systematisch kontrollierst und lebensbedrohliche Auffälligkeiten sicher erkennst.</p>
   </section>
 </main>
+  <PraxisMFAFooter />
 </body>
 </html>

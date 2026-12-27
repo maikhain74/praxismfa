@@ -1,6 +1,14 @@
 ---
+import PraxisMFAFooter from "../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../components/PraxisMFABrandLogo.astro";
 import PraxisfallEngine from "../../../components/praxisfaelle/PraxisfallEngine.astro";
 import { musterfall } from "../../../lib/praxisfaelle/musterfall.js";
+
+export const prerender = false;
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect("/praxis/", 302);
+}
 
 const title = "Technischer Musterfall";
 const description = "Testseite für die wiederverwendbare PraxisMFA-Engine.";
@@ -17,7 +25,7 @@ const description = "Testseite für die wiederverwendbare PraxisMFA-Engine.";
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen/">Lernen</a>
@@ -35,7 +43,8 @@ const description = "Testseite für die wiederverwendbare PraxisMFA-Engine.";
 
       <PraxisfallEngine fall={musterfall} />
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

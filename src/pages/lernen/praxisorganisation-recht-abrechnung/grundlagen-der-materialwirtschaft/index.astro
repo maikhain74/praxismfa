@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Grundlagen der Materialwirtschaft | PraxisMFA";
 const description = "Verstehe Materialarten, Materialversorgung, Bestandsübersichten und den sicheren Umgang mit Versorgungsengpässen in der Arztpraxis.";
 ---
@@ -397,7 +399,7 @@ const description = "Verstehe Materialarten, Materialversorgung, Bestandsübersi
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -666,5 +668,6 @@ const description = "Verstehe Materialarten, Materialversorgung, Bestandsübersi
         </article>
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

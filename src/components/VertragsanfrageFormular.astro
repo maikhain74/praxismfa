@@ -1,0 +1,513 @@
+---
+const { art } = Astro.props;
+const kuendigung = art === "kuendigung";
+const titel = kuendigung ? "Vertrag kündigen" : "Vertrag widerrufen";
+const aktion = kuendigung ? "Jetzt kündigen" : "Widerruf bestätigen";
+---
+
+<h1>{titel}</h1>
+
+<p class="privacy-box">
+  Lokaler Sandbox-Test. Es wird kein echter Vertrag beendet
+  und keine Rückzahlung ausgelöst.
+</p>
+
+<p class="intro">
+  Du benötigst kein Benutzerkonto, um deine Erklärung abzugeben.
+</p>
+
+<noscript>
+  <p>
+    Für die Formularübermittlung muss JavaScript aktiviert sein.
+    Alternativ erreichst du uns über
+    <a href="mailto:kontakt@praxismaik.de">kontakt@praxismaik.de</a>.
+  </p>
+</noscript>
+
+<form id="vertragsanfrage-form" data-art={art} method="post" hidden>
+
+  <div class="form-field">
+    <label for="name">Vor- und Nachname</label>
+    <input id="name" name="name" autocomplete="name"
+      maxlength="200" placeholder="Test Musterkunde" required />
+  </div>
+
+  <div class="form-field">
+    <label for="email">E-Mail-Adresse</label>
+    <input id="email" name="email" type="email"
+      value="kontakt@praxismaik.de" readonly required />
+    <small>Testbestätigungen werden ausschließlich an diese Adresse gesendet.</small>
+  </div>
+
+  <div class="form-field">
+    <label for="vertragsangaben">Vertragsangaben</label>
+    <textarea id="vertragsangaben" name="vertragsangaben"
+      rows="4" maxlength="2000"
+      placeholder="PraxisMFA Premium, Testabonnement"
+      required></textarea>
+    <small>Eine Bestellnummer ist nicht zwingend erforderlich.</small>
+  </div>
+
+  {kuendigung && (
+    <>
+      <div class="form-field">
+        <label for="kuendigungsart">Kündigungsart</label>
+        <select id="kuendigungsart" name="kuendigungsart">
+          <option value="ordentlich">Ordentliche Kündigung</option>
+          <option value="ausserordentlich">Außerordentliche Kündigung</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="kuendigungsdatum">Gewünschtes Vertragsende (optional)</label>
+        <input id="kuendigungsdatum" name="kuendigungsdatum" type="date" />
+        <small>Ohne Datumsangabe erfolgt die Kündigung zum nächstmöglichen Zeitpunkt.</small>
+      </div>
+
+      <div class="form-field" id="grund-feld" hidden>
+        <label for="kuendigungsgrund">Grund der außerordentlichen Kündigung</label>
+        <textarea id="kuendigungsgrund" name="kuendigungsgrund"
+          maxlength="2000" rows="3"></textarea>
+      </div>
+    </>
+  )}
+
+  <div class="privacy-box">
+    Deine Angaben werden zur Bearbeitung und Dokumentation deiner Erklärung
+    verwendet. Weitere Informationen findest du in unserer
+    <a href="/datenschutz/">Datenschutzerklärung</a>.
+  </div>
+
+  <p class="declaration">
+    {kuendigung
+      ? "Hiermit kündige ich den von mir bezeichneten Vertrag."
+      : "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag."}
+  </p>
+
+  <button class="primary-button" id="vertragsanfrage-submit" type="submit">
+    {aktion}
+  </button>
+</form>
+
+<p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+<section id="vertragsanfrage-bestaetigung" hidden>
+  <div class="success-box">
+    <h2 tabindex="-1" id="erfolg-titel">Deine Erklärung ist eingegangen</h2>
+
+    <p>Sandbox-Eingangsbestätigung</p>
+
+    <dl>
+      <dt>Vorgangsnummer</dt>
+      <dd id="erfolg-id"></dd>
+
+      <dt>Eingangsdatum und Uhrzeit</dt>
+      <dd id="erfolg-datum"></dd>
+
+      <dt>Name</dt>
+      <dd id="erfolg-name"></dd>
+
+      <dt>E-Mail-Adresse</dt>
+      <dd id="erfolg-email"></dd>
+
+      <dt>Vertragsangaben</dt>
+      <dd id="erfolg-vertrag"></dd>
+
+      <dt>Abgegebene Erklärung</dt>
+      <dd id="erfolg-erklaerung"></dd>
+
+      <dt id="erfolg-grund-label" hidden>Kündigungsgrund</dt>
+      <dd id="erfolg-grund" hidden></dd>
+    </dl>
+
+    <p id="erfolg-email-status"></p>
+
+    <button class="secondary-button" id="bestaetigung-drucken" type="button">
+      Bestätigung drucken oder als PDF speichern
+    </button>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#vertragsanfrage-form");
+  const button = document.querySelector<HTMLButtonElement>("#vertragsanfrage-submit");
+  const success = document.getElementById("vertragsanfrage-bestaetigung");
+  const artSelect = document.querySelector<HTMLSelectElement>("#kuendigungsart");
+  const grundFeld = document.getElementById("grund-feld");
+
+  let sending = false;
+  let completed = false;
+  let requestId = "";
+  let previousPayload = "";
+
+  function setText(id: string, value: string) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  artSelect?.addEventListener("change", () => {
+    if (grundFeld) {
+      grundFeld.hidden = artSelect.value !== "ausserordentlich";
+    }
+  });
+
+  if (form && button && success) {
+    form.hidden = false;
+
+    const originalLabel = button.textContent || "Bestätigen";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (sending || completed || !form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const art = form.dataset.art;
+
+      const payload = {
+        art,
+        name: String(data.get("name") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        vertragsangaben: String(data.get("vertragsangaben") || "").trim(),
+        kuendigungsart: data.get("kuendigungsart") || null,
+        kuendigungsdatum: data.get("kuendigungsdatum") || null,
+        kuendigungsgrund:
+          art === "kuendigung" &&
+          data.get("kuendigungsart") === "ausserordentlich"
+            ? String(data.get("kuendigungsgrund") || "").trim()
+            : null,
+        bestaetigt: true
+      };
+
+      const serialized = JSON.stringify(payload);
+
+      if (!requestId || previousPayload !== serialized) {
+        if (typeof crypto.randomUUID !== "function") {
+          setText("form-message", "Sichere Übermittlung nicht möglich.");
+          return;
+        }
+
+        requestId = crypto.randomUUID();
+        previousPayload = serialized;
+      }
+
+      sending = true;
+      button.disabled = true;
+      button.textContent = "Übermittlung läuft ...";
+
+      try {
+        const response = await fetch("/api/vertragsanfragen/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            ...payload,
+            uebermittlung_id: requestId
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== true) {
+          setText(
+            "form-message",
+            typeof result.error === "string"
+              ? result.error
+              : "Der Eingang konnte nicht bestätigt werden."
+          );
+          return;
+        }
+
+        setText("erfolg-id", result.vorgangsnummer);
+
+        setText("erfolg-datum", new Intl.DateTimeFormat("de-DE", {
+          dateStyle: "long",
+          timeStyle: "long",
+          timeZone: "Europe/Berlin"
+        }).format(new Date(result.eingegangen_am)));
+
+        setText("erfolg-name", payload.name);
+        setText("erfolg-email", payload.email);
+        setText("erfolg-vertrag", payload.vertragsangaben);
+        setText("erfolg-erklaerung", result.erklaerung);
+
+        if (payload.kuendigungsgrund) {
+          document.getElementById("erfolg-grund-label")?.removeAttribute("hidden");
+          document.getElementById("erfolg-grund")?.removeAttribute("hidden");
+          setText("erfolg-grund", payload.kuendigungsgrund);
+        }
+
+        setText(
+          "erfolg-email-status",
+          result.bestaetigung_versendet === true
+            ? "Die Eingangsbestätigung wurde vom E-Mail-Versanddienst angenommen."
+            : "Die Erklärung ist gespeichert. Der E-Mail-Versand konnte noch nicht bestätigt werden."
+        );
+
+        form.hidden = true;
+        success.hidden = false;
+        completed = true;
+        setText("form-message", "");
+        document.getElementById("erfolg-titel")?.focus();
+
+      } catch {
+        setText(
+          "form-message",
+          "Der Eingang konnte nicht überprüft werden. Bitte versuche es erneut."
+        );
+      } finally {
+        sending = false;
+
+        if (!completed) {
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }
+      }
+    });
+  }
+
+  document.getElementById("bestaetigung-drucken")
+    ?.addEventListener("click", () => window.print());
+</script>
+
+<style>
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .widerruf-page {
+    background: #fffaf5;
+  }
+
+  .widerruf-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .form-wrapper {
+    padding: 2rem;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px
+      rgba(31, 41, 51, 0.05);
+  }
+
+  .eyebrow,
+  .step-label {
+    display: inline-block;
+    margin-bottom: 0.8rem;
+    color: #a64b00;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  h1,
+  h2 {
+    color: #1f2933;
+    line-height: 1.2;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    color: #52606d;
+    line-height: 1.7;
+  }
+
+  .intro {
+    margin-bottom: 2rem;
+  }
+
+  .form-field {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .form-field label {
+    color: #1f2933;
+    font-weight: 800;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid #d9dfe5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1f2933;
+    font: inherit;
+  }
+
+  .form-field textarea {
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: 2px solid #e67e22;
+    border-color: #e67e22;
+  }
+
+  small {
+    color: #52606d;
+    line-height: 1.5;
+  }
+
+  .privacy-box,
+  .summary-box {
+    padding: 1.1rem;
+    border: 1px solid #f5cda7;
+    border-radius: 14px;
+    background: #fffaf5;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 1rem;
+    padding: 0.95rem 1.35rem;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .primary-button {
+    border: 1px solid #b45309;
+    background: #b45309;
+    color: #ffffff;
+  }
+
+  .secondary-button {
+    border: 1px solid #d9dfe5;
+    background: #ffffff;
+    color: #1f2933;
+  }
+
+  button:focus-visible {
+    outline: 3px solid #1f2933;
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  dt {
+    margin-top: 0.9rem;
+    color: #1f2933;
+    font-weight: 800;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    color: #374151;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .declaration {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eadfd5;
+    font-weight: 700;
+  }
+
+  .form-message {
+    color: #9a3412;
+    font-weight: 700;
+  }
+
+  .success-box {
+    padding: 1.25rem;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    background: #f0fdf4;
+  }
+
+  .success-box h2 {
+    color: #166534;
+  }
+
+  .contact-note {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #eadfd5;
+    color: #52606d;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .widerruf-container {
+      padding: 1.5rem 1rem;
+    }
+
+    .form-wrapper {
+      padding: 1.25rem;
+    }
+  }
+
+  @media print {
+    .success-box button {
+      display: none;
+    }
+
+    .widerruf-page,
+    .success-box {
+      background: #ffffff;
+    }
+
+    .form-wrapper {
+      box-shadow: none;
+    }
+  }
+
+  .form-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid #d9dfe5;
+    border-radius: 10px;
+    background: white;
+    font: inherit;
+  }
+
+  @media print {
+    :global(header),
+    :global(footer),
+    :global(.back-link),
+    :global(button),
+    .intro,
+    .privacy-box,
+    .form-message {
+      display: none !important;
+    }
+
+    :global(main) {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+  }
+</style>

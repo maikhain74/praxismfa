@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../components/PraxisMFAFooter.astro";
+import PraxisMFATestCheckout from "../../components/PraxisMFATestCheckout.astro";
 import { premiumLektionen, premiumAnzahl } from "../../lib/premium/katalog.js";
 
 const title = "PraxisMFA Premium";
@@ -62,6 +64,7 @@ const gruppen = lernwelten.map((name) => ({
 </div>
 
 
+        {import.meta.env.DEV && <PraxisMFATestCheckout />}
         <h1>Mehr verstehen. Sicherer handeln.</h1>
 
         <p class="claim">
@@ -182,7 +185,8 @@ const gruppen = lernwelten.map((name) => ({
         </div>
       </section>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

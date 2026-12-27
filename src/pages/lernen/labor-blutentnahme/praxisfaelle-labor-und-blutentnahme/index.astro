@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Praxisfälle: Labor & Blutentnahme";
 const description = "Acht realistische Praxisfälle zur Blutentnahme, Präanalytik, Probensicherheit, Qualitätskontrolle und Befundweitergabe mit begründeten Musterlösungen.";
 ---
@@ -6,7 +8,7 @@ const description = "Acht realistische Praxisfälle zur Blutentnahme, Präanalyt
 <html lang="de">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><title>{title} | PraxisMFA</title></head>
 <body>
-<header class="site-header"><a class="brand" href="/">PraxisMFA</a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><PraxisMFABrandLogo /></a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
 <main><a class="back-link" href="/lernen/labor-blutentnahme">← Zurück zu Labor &amp; Blutentnahme</a>
 <article class="lesson"><header class="lesson-hero"><p class="eyebrow">Labor &amp; Blutentnahme · Lektion 14</p><h1>Praxisfälle: Labor &amp; Blutentnahme</h1><p class="lead">Acht typische Situationen aus der Arztpraxis. Entscheide zuerst selbst, wie du sicher handeln würdest, und vergleiche deine Begründung danach mit der Musterlösung.</p><div class="goal"><p class="goal-label">Nach dieser Lektion kannst du</p><p>Patienten- und Probensicherheit in typischen Laborabläufen begründen, Fehler erkennen, richtig eskalieren und deine Zuständigkeit als MFA einschätzen.</p></div></header>
 <section class="content-section"><p class="section-number">Start</p><h2>So arbeitest du mit den Praxisfällen</h2><p>Lies zuerst die Ausgangssituation und beantworte die drei Entscheidungsfragen. Öffne erst danach die Musterlösung. Begründe deine Entscheidung mit Patientensicherheit, Praxisstandard, Laborvorgaben und deiner beruflichen Zuständigkeit.</p><div class="remember"><p class="box-label">Prüfungsstrategie</p><p>Erkennen → sichern → handeln → informieren → dokumentieren. Die konkrete Reihenfolge richtet sich nach der Situation; bei Notfällen hat die unmittelbare Patientensicherheit Vorrang.</p></div></section>
@@ -92,6 +94,7 @@ const description = "Acht realistische Praxisfälle zur Blutentnahme, Präanalyt
 </section>
 <footer class="next-lesson"><p class="eyebrow">Fachwelt abgeschlossen</p><h2>Labor &amp; Blutentnahme: Wissen anwenden</h2><p>Du hast die Grundlagen und die typischen Praxissituationen dieser Fachwelt bearbeitet. Wiederhole unsichere Themen und nutze die Fachprüfung, sobald sie verfügbar ist.</p></footer>
 </article></main>
+  <PraxisMFAFooter />
 </body>
 </html>
 

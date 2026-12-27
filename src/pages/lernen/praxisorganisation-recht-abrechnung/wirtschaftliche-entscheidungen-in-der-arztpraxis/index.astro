@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const title = "Wirtschaftliche Entscheidungen in der Arztpraxis | PraxisMFA";
 const description = "Premium-Lektion: Wirtschaftliche Entscheidungen, Gesamtkosten, Angebotsvergleiche und anspruchsvolle Praxisfälle mit Musterrechnungen.";
@@ -398,7 +400,7 @@ const description = "Premium-Lektion: Wirtschaftliche Entscheidungen, Gesamtkost
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -702,5 +704,6 @@ const description = "Premium-Lektion: Wirtschaftliche Entscheidungen, Gesamtkost
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

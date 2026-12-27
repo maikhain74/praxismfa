@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Arzneimittelwirkungen, Nebenwirkungen und Wechselwirkungen";
 const description =
   "Verstehe erwünschte und unerwünschte Arzneimittelwirkungen, Wechselwirkungen, Risikofaktoren und den sicheren Umgang mit Auffälligkeiten im MFA-Praxisalltag.";
@@ -14,7 +16,7 @@ const description =
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -356,7 +358,8 @@ const description =
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

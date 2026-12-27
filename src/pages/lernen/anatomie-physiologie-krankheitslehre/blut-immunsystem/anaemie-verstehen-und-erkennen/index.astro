@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Anämie verstehen und erkennen";
 const pageDescription =
   "Verstehe, was eine Anämie ist, warum sie Beschwerden verursacht, welche Ursachen dahinterstehen können und wie sie diagnostisch eingeordnet wird.";
@@ -15,7 +17,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
@@ -509,7 +511,8 @@ const pageDescription =
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

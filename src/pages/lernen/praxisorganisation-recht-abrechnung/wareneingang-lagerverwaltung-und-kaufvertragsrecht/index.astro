@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Wareneingang, Lagerverwaltung und Kaufvertragsrecht | PraxisMFA";
 const description = "Lerne, Lieferungen zu kontrollieren, Materialien sicher zu lagern, Kaufvertragsstörungen zu erkennen und Reklamationen vorzubereiten.";
 ---
@@ -397,7 +399,7 @@ const description = "Lerne, Lieferungen zu kontrollieren, Materialien sicher zu 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -676,5 +678,6 @@ const description = "Lerne, Lieferungen zu kontrollieren, Materialien sicher zu 
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

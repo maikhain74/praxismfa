@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Organe und Organsysteme | PraxisMFA";
 const pageDescription =
   "Verstehe, wie verschiedene Gewebe Organe bilden, wie Organe in Organsystemen zusammenarbeiten und warum der menschliche Körper nur als Ganzes funktioniert.";
@@ -15,7 +17,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen/">Lernen</a>
@@ -1105,5 +1107,6 @@ const pageDescription =
         }
       }
     </style>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

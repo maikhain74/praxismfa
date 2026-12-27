@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Datensicherheit und Datenschutzvorfälle in der Arztpraxis | PraxisMFA";
 const description = "MFA-Lektion über Datensicherheit, Phishing, Zugriffsrisiken, Datenschutzvorfälle, interne Meldewege und sichere Reaktionen in der Arztpraxis." ;
 ---
@@ -400,7 +402,7 @@ const description = "MFA-Lektion über Datensicherheit, Phishing, Zugriffsrisike
 
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav aria-label="Hauptnavigation">
       <a href="/">Start</a>
       <a href="/lernen/">Lernen</a>
@@ -838,5 +840,6 @@ const description = "MFA-Lektion über Datensicherheit, Phishing, Zugriffsrisike
       </a>
     </footer>
   </main>
+  <PraxisMFAFooter />
 </body>
 </html>

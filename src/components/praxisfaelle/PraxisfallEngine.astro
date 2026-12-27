@@ -177,7 +177,98 @@ const erstePhase = fall.phasen.find(
       return knoten;
     }
 
-    function zeigeBewertung(aufgabe, bewertung) {
+    
+    function zeigeAntwortvergleich(aufgabe, auswahl) {
+      if (!Array.isArray(aufgabe.richtigeAntworten)) {
+        return null;
+      }
+
+      const richtige = new Set(aufgabe.richtigeAntworten);
+      const gewaehlt = Array.isArray(auswahl)
+        ? new Set(auswahl)
+        : null;
+
+      const review = element("section");
+      review.style.marginTop = "24px";
+      review.style.marginBottom = "24px";
+
+      review.appendChild(
+        element("h4", "Deine Antworten im Vergleich")
+      );
+
+      if (!gewaehlt) {
+        review.appendChild(
+          element(
+            "p",
+            "Die frühere Auswahl ist in dieser Ansicht nicht verfügbar. Die richtigen Antworten werden angezeigt."
+          )
+        );
+      }
+
+      for (const option of ermittleAntwortreihenfolge(aufgabe)) {
+        const korrekt = richtige.has(option.id);
+        const aktiv = gewaehlt?.has(option.id) || false;
+
+        let status;
+        let farbe;
+        let hintergrund;
+        let rand;
+
+        if (korrekt && aktiv) {
+          status = "Richtig ausgewählt";
+          farbe = "#166534";
+          hintergrund = "#f0fdf4";
+          rand = "#86c99b";
+        } else if (!korrekt && aktiv) {
+          status = "Falsch ausgewählt";
+          farbe = "#9f2525";
+          hintergrund = "#fff1f1";
+          rand = "#e9a1a1";
+        } else if (korrekt && gewaehlt) {
+          status = "Richtige Antwort übersehen";
+          farbe = "#925b12";
+          hintergrund = "#fff8e9";
+          rand = "#e7c48e";
+        } else if (korrekt) {
+          status = "Richtige Antwort";
+          farbe = "#166534";
+          hintergrund = "#f0fdf4";
+          rand = "#86c99b";
+        } else {
+          status = gewaehlt
+            ? "Nicht ausgewählt, richtig vermieden"
+            : "Nicht richtige Antwort";
+          farbe = "#625b54";
+          hintergrund = "#faf8f5";
+          rand = "#e4ddd6";
+        }
+
+        const karte = element("div");
+        karte.style.padding = "16px 18px";
+        karte.style.marginTop = "12px";
+        karte.style.border = `1.5px solid ${rand}`;
+        karte.style.borderRadius = "12px";
+        karte.style.backgroundColor = hintergrund;
+
+        const kennzeichnung = element("p", status);
+        kennzeichnung.style.color = farbe;
+        kennzeichnung.style.fontWeight = "700";
+        kennzeichnung.style.fontSize = "0.85rem";
+        kennzeichnung.style.margin = "0 0 6px";
+
+        const text = element("p", option.text);
+        text.style.margin = "0";
+        text.style.lineHeight = "1.6";
+
+        karte.appendChild(kennzeichnung);
+        karte.appendChild(text);
+        review.appendChild(karte);
+      }
+
+      return review;
+    }
+
+function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
       form.hidden = false;
       optionen.hidden = true;
       form.querySelector('button[type="submit"]').hidden = true;
@@ -209,6 +300,9 @@ const erstePhase = fall.phasen.find(
           )
         );
       }
+
+      const vergleich = zeigeAntwortvergleich(aufgabe, auswahl);
+      if (vergleich) bereich.appendChild(vergleich);
 
       if (
         typeof aufgabe.erklaerung === "string" &&
@@ -721,7 +815,8 @@ try {
 
         zeigeBewertung(
           angezeigteAufgabe,
-          ergebnis.bewertung
+          ergebnis.bewertung,
+          ausgewaehlt
         );
       } catch (fehler) {
         meldung.textContent =

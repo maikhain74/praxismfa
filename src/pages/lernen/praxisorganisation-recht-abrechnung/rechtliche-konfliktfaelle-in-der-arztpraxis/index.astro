@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const title = "Rechtliche Konfliktfälle in der Arztpraxis | PraxisMFA";
 const description = "Premium-Lektion mit vier komplexen rechtlichen Konfliktfällen, differenzierten MFA-Handlungsentscheidungen und anspruchsvollem Prüfungstraining.";
@@ -402,7 +404,7 @@ const description = "Premium-Lektion mit vier komplexen rechtlichen Konfliktfäl
 
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav aria-label="Hauptnavigation">
       <a href="/">Start</a>
       <a href="/lernen/">Lernen</a>
@@ -622,5 +624,6 @@ const description = "Premium-Lektion mit vier komplexen rechtlichen Konfliktfäl
       </a>
     </footer>
   </main>
+  <PraxisMFAFooter />
 </body>
 </html>

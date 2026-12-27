@@ -1,20 +1,45 @@
 import { defineMiddleware } from "astro:middleware";
+
 import { istPremiumLektion } from "./lib/premium/katalog.js";
+
 import { createSupabaseServerClient } from "./lib/supabase/server.js";
 
+const SCHWINDEL_NOTFALL = "/praxisfaelle/schwindel-notfall/";
+
 export const onRequest = defineMiddleware(async (context, next) => {
-  if (!istPremiumLektion(context.url.pathname)) {
+  const pathname = context.url.pathname.replace(/\/+$/, "") + "/";
+
+  const istSchwindelNotfall = pathname === SCHWINDEL_NOTFALL;
+  const istGeschuetzteLektion = istPremiumLektion(context.url.pathname);
+
+  if (!istGeschuetzteLektion && !istSchwindelNotfall) {
     return next();
   }
 
-  const supabase = createSupabaseServerClient(context);
+  context.locals.premiumAccess = false;
+  context.locals.userRole = "guest";
+  context.locals.isLoggedIn = false;
+
+  let supabase;
+
+  try {
+    supabase = createSupabaseServerClient(context);
+  } catch (error) {
+    console.error("Supabase-Konfiguration:", error);
+
+    return new Response("Zugriffsprüfung derzeit nicht möglich.", {
+      status: 503,
+    });
+  }
 
   let user = null;
 
   try {
     const { data, error } = await supabase.auth.getUser();
 
-    if (!error) {
+    if (error) {
+      console.error("Fehler bei der Authentifizierung:", error.message);
+    } else {
       user = data.user;
     }
   } catch (error) {
@@ -22,10 +47,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (!user) {
-    context.locals.premiumAccess = false;
-    context.locals.userRole = "guest";
+    if (istSchwindelNotfall) {
+      return next();
+    }
+
     return context.redirect("/anmelden/", 302);
   }
+
+  context.locals.isLoggedIn = true;
 
   const { data: roleData, error: roleError } = await supabase
     .from("user_roles")
@@ -35,25 +64,25 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   if (roleError) {
     console.error("Fehler bei der Rollenprüfung:", roleError.message);
+
     return new Response("Zugriffsprüfung derzeit nicht möglich.", {
       status: 503,
     });
   }
+
   const role = roleData?.role || "user";
 
   context.locals.userRole = role;
 
-  // Administratoren erhalten dauerhaft Vollzugriff.
   if (role === "admin") {
     context.locals.premiumAccess = true;
     return next();
   }
 
-  // Gültige Abonnements serverseitig prüfen.
   const now = new Date().toISOString();
 
   const { data: subscriptions, error: subscriptionError } = await supabase
-    .from("subscriptions")
+    .from(import.meta.env.DEV ? "subscriptions_sandbox" : "subscriptions")
     .select("id")
     .eq("user_id", user.id)
     .eq("status", "active")
@@ -72,6 +101,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   context.locals.premiumAccess = (subscriptions?.length || 0) > 0;
+
+  if (istSchwindelNotfall) {
+    return next();
+  }
 
   if (!context.locals.premiumAccess) {
     return context.redirect("/premium/?hinweis=zugriff", 302);

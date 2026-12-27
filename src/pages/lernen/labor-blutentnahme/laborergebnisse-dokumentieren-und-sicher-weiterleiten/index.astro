@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Laborergebnisse dokumentieren und sicher weiterleiten";
 const description = "Laborbefunde richtig zuordnen, sicher dokumentieren und dringliche Ergebnisse unverzüglich ärztlich weiterleiten.";
 ---
@@ -6,7 +8,7 @@ const description = "Laborbefunde richtig zuordnen, sicher dokumentieren und dri
 <html lang="de">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="description" content={description} /><title>{title} | PraxisMFA</title></head>
 <body>
-<header class="site-header"><a class="brand" href="/">PraxisMFA</a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><PraxisMFABrandLogo /></a><nav aria-label="Hauptnavigation"><a href="/lernen">Lernen</a><a href="/praxis">Praxis</a><a href="/pruefung">Prüfung</a><a href="/lernkarten">Lernkarten</a><a class="premium" href="/premium">Premium</a></nav></header>
 <main><a class="back-link" href="/lernen/labor-blutentnahme">← Zurück zu Labor &amp; Blutentnahme</a>
 <article class="lesson"><header class="lesson-hero"><p class="eyebrow">Labor &amp; Blutentnahme · Lektion 13</p><h1>Laborergebnisse dokumentieren und sicher weiterleiten</h1><p class="lead">Ein Laborbefund muss der richtigen Person zugeordnet, nachvollziehbar dokumentiert und bei Dringlichkeit unverzüglich ärztlich weitergeleitet werden.</p><div class="goal"><p class="goal-label">Nach dieser Lektion kannst du</p><p>Laborbefunde eindeutig zuordnen, auffällige Mitteilungen erkennen, sicher übermitteln und Übergaben dokumentieren, ohne ärztliche Entscheidungen vorwegzunehmen.</p></div></header>
 <section class="content-section">
@@ -92,6 +94,7 @@ const description = "Laborbefunde richtig zuordnen, sicher dokumentieren und dri
 </section>
 <footer class="next-lesson"><p class="eyebrow">Als Nächstes</p><h2>Praxisfälle: Labor &amp; Blutentnahme</h2><p>In Lektion 14 wendest du das Wissen aus der Fachwelt in realistischen Praxissituationen an.</p></footer>
 </article></main>
+  <PraxisMFAFooter />
 </body>
 </html>
 

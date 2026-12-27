@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Gesetzliche Krankenversicherung und EBM | PraxisMFA";
 const description = "Lerne die gesetzliche Krankenversicherung, den Aufbau des EBM, Gebührenordnungspositionen, Pauschalen und grundlegende Abrechnungsregeln kennen.";
 ---
@@ -397,7 +399,7 @@ const description = "Lerne die gesetzliche Krankenversicherung, den Aufbau des E
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -951,5 +953,6 @@ const description = "Lerne die gesetzliche Krankenversicherung, den Aufbau des E
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

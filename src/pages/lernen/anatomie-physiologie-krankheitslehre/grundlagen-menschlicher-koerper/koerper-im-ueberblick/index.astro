@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const title = "Der menschliche Körper im Überblick";
 const description =
   "Verstehe, wie der menschliche Körper von der Zelle über Gewebe und Organe bis zu den Organsystemen aufgebaut ist.";
@@ -15,7 +17,7 @@ const description =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
@@ -489,7 +491,8 @@ zusammenhängen.
         </footer>
       </article>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

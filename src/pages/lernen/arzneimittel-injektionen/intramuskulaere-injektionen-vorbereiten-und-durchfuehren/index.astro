@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Intramuskuläre Injektionen vorbereiten und durchführen";
 const description = "Lerne die sichere Vorbereitung, anatomischen Grundlagen, Durchführung und Nachbereitung intramuskulärer Injektionen im MFA-Praxisalltag.";
 ---
@@ -359,7 +361,7 @@ const description = "Lerne die sichere Vorbereitung, anatomischen Grundlagen, Du
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -801,5 +803,6 @@ const description = "Lerne die sichere Vorbereitung, anatomischen Grundlagen, Du
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const title = "Niere & Harnwege im Überblick";
 
 const description =
@@ -25,7 +27,7 @@ const description =
 
     <header class="site-header">
 
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
 
@@ -711,7 +713,8 @@ const description =
 
     </main>
 
-  </body>
+    <PraxisMFAFooter />
+</body>
 
 </html>
 

@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Impfungen und Immunisierung";
 const pageDescription =
   "Verstehe, wie Impfungen funktionieren, worin sich aktive und passive Immunisierung unterscheiden und welche Aufgaben MFA beim Impfmanagement übernehmen.";
@@ -15,7 +17,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
@@ -516,7 +518,8 @@ const pageDescription =
         </p>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

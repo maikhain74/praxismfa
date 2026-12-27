@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const pageTitle = "Notfallausstattung und Notfallmedikamente | PraxisMFA";
 ---
@@ -356,7 +358,7 @@ const pageTitle = "Notfallausstattung und Notfallmedikamente | PraxisMFA";
 </head>
 <body>
 <header class="site-header">
-  <a href="/" class="brand">PraxisMFA</a>
+  <a href="/" class="brand"><PraxisMFABrandLogo /></a>
   <nav>
     <a href="/lernen/">Lernen</a>
     <a href="/lernen/notfaelle/">Notfälle</a>
@@ -658,5 +660,6 @@ const pageTitle = "Notfallausstattung und Notfallmedikamente | PraxisMFA";
     <p>In Lektion 19 vertiefst du im Premiumbereich, wie ein Notfall vollständig, nachvollziehbar und datenschutzgerecht dokumentiert wird und wie das Praxisteam aus kritischen Situationen lernt.</p>
   </section>
 </main>
+  <PraxisMFAFooter />
 </body>
 </html>

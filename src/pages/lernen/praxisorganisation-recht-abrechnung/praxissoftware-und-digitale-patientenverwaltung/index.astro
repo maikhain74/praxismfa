@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Praxissoftware und digitale Patientenverwaltung | PraxisMFA";
 const description = "Praxisverwaltungssysteme sicher anwenden: Patienten zuordnen, Termine verwalten, Aufgaben bearbeiten und digitale Arbeitsabläufe verstehen.";  
 ---
@@ -403,7 +405,7 @@ const description = "Praxisverwaltungssysteme sicher anwenden: Patienten zuordne
 
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav>
       <a href="/lernen/">Lernen</a>
       <a href="/pruefung/">Prüfung</a>
@@ -658,5 +660,6 @@ const description = "Praxisverwaltungssysteme sicher anwenden: Patienten zuordne
       </a>
     </footer>
   </main>
+  <PraxisMFAFooter />
 </body>
 </html>

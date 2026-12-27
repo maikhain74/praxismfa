@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Von normaler Funktion zur Erkrankung | PraxisMFA";
 const pageDescription =
   "Verstehe den Weg von der normalen Körperfunktion zur Erkrankung und lerne, Symptom, Befund und Diagnose sicher voneinander zu unterscheiden.";
@@ -15,7 +17,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen/">Lernen</a>
@@ -1129,5 +1131,6 @@ const pageDescription =
         }
       }
     </style>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

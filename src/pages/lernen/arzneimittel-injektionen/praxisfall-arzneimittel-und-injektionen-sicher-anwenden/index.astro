@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Praxisfall: Arzneimittel und Injektionen sicher anwenden";
 const description = "Ein praxisnaher Lernfall zur sicheren Arzneimittelgabe, subkutanen Injektion, Patientenbeobachtung und Dokumentation in der Arztpraxis.";
 ---
@@ -359,7 +361,7 @@ const description = "Ein praxisnaher Lernfall zur sicheren Arzneimittelgabe, sub
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
         <a href="/praxis">Praxis</a>
@@ -858,5 +860,6 @@ const description = "Ein praxisnaher Lernfall zur sicheren Arzneimittelgabe, sub
         </a>
       </footer>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

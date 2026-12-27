@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Wirtschaftliches Handeln und Nachhaltigkeit in der Arztpraxis | PraxisMFA";
 const description = "Ressourcen verantwortungsvoll nutzen, Kosten verstehen und Nachhaltigkeit mit Hygiene und Patientensicherheit verbinden.";
 ---
@@ -397,7 +399,7 @@ const description = "Ressourcen verantwortungsvoll nutzen, Kosten verstehen und 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -627,5 +629,6 @@ const description = "Ressourcen verantwortungsvoll nutzen, Kosten verstehen und 
         </footer>
       </article>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

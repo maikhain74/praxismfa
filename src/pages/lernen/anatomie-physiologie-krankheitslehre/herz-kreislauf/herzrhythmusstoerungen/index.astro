@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const title = "Herzrhythmusstörungen";
 const description =
   "Herzrhythmusstörungen verstehen: Tachykardie, Bradykardie, Vorhofflimmern, typische Beschwerden, Diagnostik und Aufgaben der MFA.";
@@ -15,7 +17,7 @@ const description =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
@@ -535,7 +537,8 @@ const description =
         </a>
       </section>
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

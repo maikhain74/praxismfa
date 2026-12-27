@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Körperhöhlen und wichtige Organe | PraxisMFA";
 const pageDescription =
   "Lerne die wichtigsten Körperhöhlen kennen und ordne zentrale Organe Schädelhöhle, Brusthöhle, Bauchhöhle und Beckenhöhle zu.";
@@ -14,7 +16,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a href="/" class="brand">PraxisMFA</a>
+      <a href="/" class="brand"><PraxisMFABrandLogo /></a>
 
       <nav>
         <a href="/lernen/">Lernen</a>
@@ -413,7 +415,8 @@ const pageDescription =
     <footer>
       <p>PraxisMFA · Verstehen. Anwenden. Prüfung bestehen.</p>
     </footer>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
 
 <style>

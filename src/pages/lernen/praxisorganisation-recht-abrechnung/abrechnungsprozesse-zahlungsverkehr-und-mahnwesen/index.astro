@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Abrechnungsprozesse, Zahlungsverkehr und Mahnwesen | PraxisMFA";
 const description = "Lerne, wie Arztpraxen Rechnungen bearbeiten, Zahlungseingänge kontrollieren, offene Forderungen verwalten und Mahnverfahren rechtssicher vorbereiten.";
 ---
@@ -399,7 +401,7 @@ const description = "Lerne, wie Arztpraxen Rechnungen bearbeiten, Zahlungseingä
 
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav aria-label="Hauptnavigation">
       <a href="/">Start</a>
       <a href="/lernen/">Lernen</a>
@@ -1037,5 +1039,6 @@ const description = "Lerne, wie Arztpraxen Rechnungen bearbeiten, Zahlungseingä
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

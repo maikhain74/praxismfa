@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 export const prerender = false;
 const title = "Komplexe Abrechnungsfälle mit EBM und GOÄ | PraxisMFA";
 const description = "Premium-Prüfungstraining für MFA: fünf komplexe Abrechnungsfälle zu EBM, GOÄ, Laborabrechnung, Gebührenkombinationen und Steigerungsfaktoren.";
@@ -401,7 +403,7 @@ const description = "Premium-Prüfungstraining für MFA: fünf komplexe Abrechnu
 
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav aria-label="Hauptnavigation">
       <a href="/">Start</a>
       <a href="/lernen/">Lernen</a>
@@ -709,5 +711,6 @@ const description = "Premium-Prüfungstraining für MFA: fünf komplexe Abrechnu
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

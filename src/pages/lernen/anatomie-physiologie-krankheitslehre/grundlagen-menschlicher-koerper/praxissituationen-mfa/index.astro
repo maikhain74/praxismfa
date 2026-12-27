@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Praxissituationen für MFA | PraxisMFA";
 const pageDescription =
   "Trainiere an fünf typischen Praxissituationen, wie du Grundlagen des menschlichen Körpers richtig anwendest, Beobachtungen einordnest und relevante Informationen weitergibst.";
@@ -15,7 +17,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen/">Lernen</a>
@@ -1094,5 +1096,6 @@ const pageDescription =
         }
       }
     </style>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

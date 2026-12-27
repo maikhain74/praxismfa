@@ -1,4 +1,14 @@
 ---
+import PraxisMFAFooter from "../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../components/PraxisMFABrandLogo.astro";
+export const prerender = false;
+
+const hasPremiumAccess = Astro.locals.premiumAccess === true;
+const isLoggedIn = Astro.locals.isLoggedIn === true;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
+
 const title = "Plötzlicher Schwindel und Kreislaufbeschwerden in der Hausarztpraxis";
 const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Versorgung eines möglichen neurologischen Notfalls.";
 ---
@@ -307,7 +317,7 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen">Lernen</a>
@@ -382,8 +392,7 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
 
           <div class="notice">
             <strong>So funktioniert der Fall:&nbsp;</strong>
-            Du bearbeitest 15 Aufgaben in sieben Phasen.
-            Insgesamt kannst du 100 Punkte erreichen.
+            {hasPremiumAccess ? "Du bearbeitest 15 Aufgaben in sieben Phasen. Insgesamt kannst du 100 Punkte erreichen." : "Du bearbeitest zunächst drei kostenlose Aufgaben der Ersteinschätzung. Die vollständige Fallsimulation mit 15 Aufgaben und 100 möglichen Punkten ist im Premiumbereich verfügbar."}
             Die erste verbindlich abgegebene Antwort zählt
             für die Bewertung. Fehler müssen anschließend
             korrigiert werden, bevor du fortfahren kannst.
@@ -391,17 +400,25 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
             zusätzlich bewertet.
           </div>
 
-          <button class="start-button" id="start-case" type="button">
-            Patientenfall starten
-          </button>
+          {isLoggedIn ? (
+            <button class="start-button" id="start-case" type="button">
+              Patientenfall starten
+            </button>
+          ) : (
+            <a class="start-button" href="/registrieren/">
+              Kostenlos registrieren und Patientenfall starten
+            </a>
+          )}
         </div>
       </section>
 
-      <section class="simulation" id="simulation" hidden aria-live="polite">
+      {isLoggedIn && (
+  <>
+<section class="simulation" id="simulation" hidden aria-live="polite">
         <p class="eyebrow">Phase 1 · Ersteinschätzung</p>
         <h2>Dein Patientenfall beginnt</h2>
 
-        <p id="progress-label">Aufgabe 1 von 15</p>
+        <p id="progress-label">{hasPremiumAccess ? "Aufgabe 1 von 15" : "Aufgabe 1 von 3"}</p>
 
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" id="progress-fill"></div>
@@ -718,11 +735,23 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
               Warnzeichen und die Notfallalarmierung bearbeitet.
             </p>
 
-            <p>
-              Als Nächstes beginnt Phase 2.
-              Um 09:17 Uhr tritt eine neue neurologische
-              Auffälligkeit auf.
-            </p>
+            {hasPremiumAccess ? (
+              <p>
+                Als Nächstes beginnt Phase 2.
+                Um 09:17 Uhr tritt eine neue neurologische
+                Auffälligkeit auf.
+              </p>
+            ) : (
+              <div class="notice">
+                <strong>Kostenlose Vorschau abgeschlossen</strong>
+                <p>
+                  Du hast die ersten drei Aufgaben bearbeitet.
+                  Mit PraxisMFA Premium erhältst du Zugriff
+                  auf die weiteren zwölf Aufgaben und die
+                  vollständige Auswertung mit 100 Punkten.
+                </p>
+              </div>
+            )}
 
           
             <button
@@ -730,14 +759,16 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
               id="task-3-next"
               type="button"
             >
-              Phase 2 starten
-            </button>
+  {hasPremiumAccess ? "Phase 2 starten" : "Premium freischalten"}
+</button>
 </div>
 
         </div>
 
 
-        <div class="placeholder" id="task-4-panel" hidden>
+        {hasPremiumAccess && (
+  <>
+<div class="placeholder" id="task-4-panel" hidden>
 
           <p class="eyebrow">Phase 2 · Dynamische Notfallsituation</p>
 
@@ -3197,12 +3228,17 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
             </div>
 </div>
 
-        </div>
-
-</section>
+        
+</div>
+          </>
+        )}
+      </section>
+  </>
+)}
     </main>
 
-    <script>
+    {hasPremiumAccess && isLoggedIn && (
+  <script is:inline>
       const startButton = document.getElementById("start-case");
       const intro = document.getElementById("case-intro");
       const simulation = document.getElementById("simulation");
@@ -6268,5 +6304,582 @@ const description = "Interaktiver PraxisMFA-Patientenfall zur Erkennung und Vers
       restoreCaseNavigation();
 
 </script>
-  </body>
+)}
+
+{isLoggedIn && !hasPremiumAccess && (
+  <script is:inline>
+      const startButton = document.getElementById("start-case");
+      const intro = document.getElementById("case-intro");
+      const simulation = document.getElementById("simulation");
+
+      startButton?.addEventListener("click", () => {
+        if (!intro || !simulation) return;
+
+        intro.hidden = true;
+        simulation.hidden = false;
+        simulation.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      const task1Form = document.getElementById("task-1-form");
+      const task1Message = document.getElementById("task-1-message");
+      const task1Complete = document.getElementById("task-1-complete");
+      const task1Score = document.getElementById("task-1-score");
+
+      const storageKey = "praxismfa-schwindel-fall01-task1-v1";
+
+      let task1State = {
+        firstAnswer: null,
+        points: 0,
+        critical: false,
+        completed: false,
+        wrongAttempts: 0
+      };
+
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (
+            parsed &&
+            typeof parsed === "object" &&
+            ["A", "B", "C", "D"].includes(parsed.firstAnswer) &&
+            typeof parsed.points === "number" &&
+            typeof parsed.critical === "boolean" &&
+            typeof parsed.completed === "boolean"
+          ) {
+            task1State = parsed;
+            task1State.wrongAttempts =
+              Number.isInteger(parsed.wrongAttempts) &&
+              parsed.wrongAttempts >= 0
+                ? parsed.wrongAttempts
+                : 0;
+          }
+        }
+      } catch {
+        // Die Aufgabe bleibt auch ohne lokalen Speicher nutzbar.
+      }
+
+      function saveTask1() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(task1State));
+        } catch {
+          // Keine Unterbrechung bei deaktiviertem Browserspeicher.
+        }
+      }
+
+      function finishTask1() {
+        if (!task1State.completed) return;
+
+        if (task1Form) task1Form.hidden = true;
+        if (task1Complete) task1Complete.hidden = false;
+        if (task1Score) {
+          task1Score.textContent = String(task1State.points);
+        }
+      }
+
+      if (task1State.completed) {
+        finishTask1();
+      } else if (task1State.firstAnswer !== null && task1Message) {
+        task1Message.textContent =
+          "Deine erste Antwort wurde bereits bewertet. " +
+          "Wähle jetzt die sichere Vorgehensweise, um fortzufahren.";
+      }
+
+      task1Form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(task1Form);
+        const answer = formData.get("task-1");
+
+        if (typeof answer !== "string" ||
+            !["A", "B", "C", "D"].includes(answer)) {
+          if (task1Message) {
+            task1Message.textContent =
+              "Bitte wähle zuerst eine Antwort aus.";
+          }
+          return;
+        }
+
+        if (task1State.firstAnswer === null) {
+          task1State.firstAnswer = answer;
+          task1State.points = answer === "B" ? 6 : 0;
+          task1State.critical = ["C", "D"].includes(answer);
+          saveTask1();
+        }
+
+        if (answer === "B") {
+          task1State.completed = true;
+          saveTask1();
+          finishTask1();
+        
+        } else {
+          task1State.wrongAttempts += 1;
+          saveTask1();
+
+          if (task1Message) {
+            const basicHint =
+              "Diese Entscheidung ist nicht ausreichend sicher. " +
+              "Denke zuerst an die unmittelbare Sturzgefahr, " +
+              "die Unterstützung durch das Praxisteam und " +
+              "die unverzügliche Beurteilung des Zustands. " +
+              "Überprüfe deine Entscheidung.";
+
+            const additionalHint =
+              " Zusätzlicher Hinweis: Überlege, welche " +
+              "Maßnahmen die Patientin unmittelbar schützen " +
+              "und wie du gleichzeitig eine schnelle " +
+              "medizinische Einschätzung organisierst.";
+
+            task1Message.textContent =
+              basicHint +
+              (task1State.wrongAttempts >= 2
+                ? additionalHint
+                : "");
+          }
+        }
+      });
+    
+      const task1Next = document.getElementById("task-1-next");
+      const task2Panel = document.getElementById("task-2-panel");
+      const task2Form = document.getElementById("task-2-form");
+      const task2Message = document.getElementById("task-2-message");
+      const task2Complete = document.getElementById("task-2-complete");
+      const task2Score = document.getElementById("task-2-score");
+      const progressLabel = document.getElementById("progress-label");
+      const progressFill = document.getElementById("progress-fill");
+
+      const task2StorageKey =
+        "praxismfa-schwindel-fall01-task2-v1";
+
+      const task2Correct = ["A", "C", "E"];
+      const task2All = ["A", "B", "C", "D", "E", "F"];
+
+      let task2State = {
+        firstAnswer: null,
+        points: 0,
+        critical: false,
+        completed: false,
+        wrongAttempts: 0
+      };
+
+      try {
+        const saved = localStorage.getItem(task2StorageKey);
+
+        if (saved) {
+          const parsed = JSON.parse(saved);
+
+          if (
+            parsed &&
+            typeof parsed === "object" &&
+            (
+              parsed.firstAnswer === null ||
+              (
+                Array.isArray(parsed.firstAnswer) &&
+                parsed.firstAnswer.every(
+                  value => task2All.includes(value)
+                )
+              )
+            ) &&
+            Number.isInteger(parsed.points) &&
+            parsed.points >= 0 &&
+            parsed.points <= 6 &&
+            typeof parsed.critical === "boolean" &&
+            typeof parsed.completed === "boolean"
+          ) {
+            task2State = parsed;
+            task2State.wrongAttempts =
+              Number.isInteger(parsed.wrongAttempts) &&
+              parsed.wrongAttempts >= 0
+                ? parsed.wrongAttempts
+                : 0;
+          }
+        }
+      } catch {
+        // Ohne lokalen Speicher bleibt die Aufgabe nutzbar.
+      }
+
+      function saveTask2() {
+        try {
+          localStorage.setItem(
+            task2StorageKey,
+            JSON.stringify(task2State)
+          );
+        } catch {
+          // Speicherung ist nicht zwingend erforderlich.
+        }
+      }
+
+      function finishTask2() {
+        if (!task2State.completed) return;
+
+        if (task2Form) task2Form.hidden = true;
+        if (task2Complete) task2Complete.hidden = false;
+
+        if (task2Score) {
+          task2Score.textContent = String(task2State.points);
+        }
+      }
+
+      function showTask2() {
+        if (!task1State.completed || !task2Panel) return;
+
+        const task1Panel = document.querySelector(
+          ".simulation > .placeholder"
+        );
+
+        if (task1Panel) task1Panel.hidden = true;
+
+        task2Panel.hidden = false;
+
+        updateCasePhase(2);
+
+        if (progressLabel) {
+          progressLabel.textContent = "Aufgabe 2 von 3";
+        }
+
+        if (progressFill) {
+          progressFill.style.width = "66.67%";
+        }
+
+        task2Panel.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+      task1Next?.addEventListener("click", showTask2);
+
+      if (task2State.completed) {
+        finishTask2();
+      } else if (
+        task2State.firstAnswer !== null &&
+        task2Message
+      ) {
+        task2Message.textContent =
+          "Die erste Antwort wurde bereits bewertet. " +
+          "Bitte korrigiere deine Auswahl.";
+      }
+
+      task2Form?.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const formData = new FormData(task2Form);
+
+        const selected = task2All.filter(
+          value => formData.getAll("task-2").includes(value)
+        );
+
+        if (selected.length === 0) {
+          if (task2Message) {
+            task2Message.textContent =
+              "Bitte wähle mindestens eine Aussage aus.";
+          }
+          return;
+        }
+
+        if (task2State.firstAnswer === null) {
+          task2State.firstAnswer = [...selected];
+
+          task2State.points = task2All.reduce(
+            (points, value) => {
+              const selectedByUser = selected.includes(value);
+              const correct = task2Correct.includes(value);
+
+              return points + (selectedByUser === correct ? 1 : 0);
+            },
+            0
+          );
+
+          task2State.critical = selected.some(
+            value => ["B", "D", "F"].includes(value)
+          );
+
+          saveTask2();
+        }
+
+        const fullyCorrect =
+          selected.length === task2Correct.length &&
+          selected.every(value => task2Correct.includes(value));
+
+        if (fullyCorrect) {
+          task2State.completed = true;
+          saveTask2();
+          finishTask2();
+        
+        } else {
+          task2State.wrongAttempts += 1;
+          saveTask2();
+
+          if (task2Message) {
+            const basicHint =
+              "Deine Auswahl ist noch nicht vollständig richtig. " +
+              "Denke an Schlaganfälle, die auch ohne typische " +
+              "FAST-Zeichen auftreten können. " +
+              "Überprüfe deine Entscheidung.";
+
+            const additionalHint =
+              " Zusätzlicher Hinweis: Prüfe jede Aussage " +
+              "einzeln. Plötzlich auftretender starker " +
+              "Schwindel und Gangunsicherheit können " +
+              "neurologische Warnzeichen sein. " +
+              "Achte darauf, welche Aussagen eine " +
+              "gefährliche Verzögerung begünstigen würden.";
+
+            task2Message.textContent =
+              basicHint +
+              (task2State.wrongAttempts >= 2
+                ? additionalHint
+                : "");
+          }
+        }
+      });
+
+
+      const task2Next = document.getElementById("task-2-next");
+      const task3Panel = document.getElementById("task-3-panel");
+      const task3Form = document.getElementById("task-3-form");
+      const task3Message = document.getElementById("task-3-message");
+      const task3Complete = document.getElementById("task-3-complete");
+      const task3Score = document.getElementById("task-3-score");
+
+      const task3StorageKey =
+        "praxismfa-schwindel-fall01-task3-v1";
+
+      let task3State = {
+        firstAnswer: null,
+        points: 0,
+        critical: false,
+        completed: false,
+        wrongAttempts: 0
+      };
+
+      try {
+        const saved = localStorage.getItem(task3StorageKey);
+
+        if (saved) {
+          const parsed = JSON.parse(saved);
+
+          if (
+            parsed &&
+            typeof parsed === "object" &&
+            ["A", "B", "C", "D"].includes(parsed.firstAnswer) &&
+            Number.isInteger(parsed.points) &&
+            parsed.points >= 0 &&
+            parsed.points <= 8 &&
+            typeof parsed.critical === "boolean" &&
+            typeof parsed.completed === "boolean"
+          ) {
+            task3State = parsed;
+            task3State.wrongAttempts =
+              Number.isInteger(parsed.wrongAttempts) &&
+              parsed.wrongAttempts >= 0
+                ? parsed.wrongAttempts
+                : 0;
+          }
+        }
+      } catch {
+        // Die Aufgabe bleibt ohne lokalen Speicher nutzbar.
+      }
+
+      function saveTask3() {
+        try {
+          localStorage.setItem(
+            task3StorageKey,
+            JSON.stringify(task3State)
+          );
+        } catch {
+          // Keine Unterbrechung bei deaktiviertem Speicher.
+        }
+      }
+
+      function finishTask3() {
+        if (!task3State.completed) return;
+
+        if (task3Form) task3Form.hidden = true;
+        if (task3Complete) task3Complete.hidden = false;
+
+        if (task3Score) {
+          task3Score.textContent = String(task3State.points);
+        }
+      }
+
+      function showTask3() {
+        if (!task2State.completed || !task3Panel) return;
+
+        if (task2Panel) task2Panel.hidden = true;
+
+        task3Panel.hidden = false;
+
+        updateCasePhase(3);
+
+        if (progressLabel) {
+          progressLabel.textContent = "Aufgabe 3 von 3";
+        }
+
+        if (progressFill) {
+          progressFill.style.width = "100%";
+        }
+
+        task3Panel.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+      task2Next?.addEventListener("click", showTask3);
+
+      if (task3State.completed) {
+        finishTask3();
+      } else if (
+        task3State.firstAnswer !== null &&
+        task3Message
+      ) {
+        task3Message.textContent =
+          "Deine erste Antwort wurde bereits bewertet. " +
+          "Wähle jetzt die sichere Vorgehensweise.";
+      }
+
+      task3Form?.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const formData = new FormData(task3Form);
+        const answer = formData.get("task-3");
+
+        if (
+          typeof answer !== "string" ||
+          !["A", "B", "C", "D"].includes(answer)
+        ) {
+          if (task3Message) {
+            task3Message.textContent =
+              "Bitte wähle eine Antwort aus.";
+          }
+          return;
+        }
+
+        if (task3State.firstAnswer === null) {
+          task3State.firstAnswer = answer;
+          task3State.points = answer === "B" ? 8 : 0;
+          task3State.critical = answer !== "B";
+          saveTask3();
+        }
+
+        if (answer === "B") {
+          task3State.completed = true;
+          saveTask3();
+          finishTask3();
+        } else {
+          task3State.wrongAttempts += 1;
+          saveTask3();
+
+          if (task3Message) {
+            const basicHint =
+              "Diese Entscheidung verzögert die notwendige " +
+            "Notfallversorgung. Denke daran, dass bei " +
+            "einem möglichen Schlaganfall jede Minute zählt. " +
+            "Zusätzliche Untersuchungen dürfen den Notruf " +
+            "nicht aufhalten. Überprüfe deine Entscheidung.";
+
+            const additionalHint =
+              ' Zusätzlicher Hinweis: Prüfe die Reihenfolge: Welche Maßnahme muss bei begründetem Schlaganfallverdacht sofort erfolgen, auch wenn noch keine Messwerte vorliegen?';
+
+            task3Message.textContent =
+              basicHint +
+              (task3State.wrongAttempts >= 2
+                ? additionalHint
+                : "");
+          }
+        }
+      });
+
+
+      
+
+      function updateCasePhase(taskNumber) {
+        const phaseLabel = simulation?.querySelector(
+          ":scope > .eyebrow"
+        );
+
+        if (phaseLabel) {
+          phaseLabel.textContent =
+            "Phase 1 · Ersteinschätzung";
+        }
+      }
+
+      function restoreCaseNavigation() {
+        const states = [
+          task1State,
+          task2State,
+          task3State
+        ];
+
+        const hasProgress = states.some(
+          state =>
+            state.completed === true ||
+            state.firstAnswer != null
+        );
+
+        if (!hasProgress) return;
+
+        const firstIncomplete = states.findIndex(
+          state => state.completed !== true
+        );
+
+        const currentTask =
+          firstIncomplete === -1
+            ? 3
+            : firstIncomplete + 1;
+
+        const panels = [
+          document.querySelector(
+            "#simulation > .placeholder"
+          ),
+          document.getElementById("task-2-panel"),
+          document.getElementById("task-3-panel")
+        ];
+
+        if (panels.some(panel => !panel)) return;
+        if (!intro || !simulation) return;
+
+        panels.forEach((panel, index) => {
+          panel.hidden = index !== currentTask - 1;
+        });
+
+        intro.hidden = true;
+        simulation.hidden = false;
+
+        updateCasePhase(currentTask);
+
+        if (progressLabel) {
+          progressLabel.textContent =
+            firstIncomplete === -1
+              ? "Kostenlose Vorschau abgeschlossen"
+              : "Aufgabe " + currentTask + " von 3";
+        }
+
+        if (progressFill) {
+          progressFill.style.width =
+            ((currentTask / 3) * 100).toFixed(2) + "%";
+        }
+
+        panels[currentTask - 1].scrollIntoView({
+          behavior: "auto",
+          block: "start"
+        });
+      }
+
+      const task3Next =
+        document.getElementById("task-3-next");
+
+      task3Next?.addEventListener("click", () => {
+        if (task3State.completed) {
+          window.location.href = "/premium/";
+        }
+      });
+
+      restoreCaseNavigation();
+
+</script>
+)}
+    <PraxisMFAFooter />
+</body>
 </html>

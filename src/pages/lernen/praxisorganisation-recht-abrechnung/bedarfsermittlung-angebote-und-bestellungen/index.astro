@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Bedarfsermittlung, Angebote und Bestellungen | PraxisMFA";
 const description = "Lerne, wie Medizinische Fachangestellte den Materialbedarf ermitteln, Angebote vergleichen und Bestellungen sicher vorbereiten.";
 ---
@@ -397,7 +399,7 @@ const description = "Lerne, wie Medizinische Fachangestellte den Materialbedarf 
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
       <nav aria-label="Hauptnavigation">
         <a href="/">Start</a>
         <a href="/lernen/">Lernen</a>
@@ -809,5 +811,6 @@ const description = "Lerne, wie Medizinische Fachangestellte den Materialbedarf 
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

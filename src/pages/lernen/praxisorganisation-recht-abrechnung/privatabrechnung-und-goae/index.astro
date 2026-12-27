@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../components/PraxisMFABrandLogo.astro";
 const title = "Privatabrechnung und GOÄ | PraxisMFA";
 const description = "Lerne die privatärztliche Abrechnung nach GOÄ kennen: Gebührennummern, Steigerungsfaktoren, Rechnungsstellung und sichere MFA-Aufgaben.";
 ---
@@ -398,7 +400,7 @@ const description = "Lerne die privatärztliche Abrechnung nach GOÄ kennen: Geb
   
 <body>
   <header class="site-header">
-    <a class="brand" href="/">PraxisMFA</a>
+    <a class="brand" href="/"><PraxisMFABrandLogo /></a>
     <nav aria-label="Hauptnavigation">
       <a href="/">Start</a>
       <a href="/lernen/">Lernen</a>
@@ -929,5 +931,6 @@ const description = "Lerne die privatärztliche Abrechnung nach GOÄ kennen: Geb
 
 
     </main>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>

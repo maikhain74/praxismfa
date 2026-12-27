@@ -1,0 +1,119 @@
+<section class="test-checkout">
+  <p class="test-label">Lokaler Stripe-Test</p>
+
+  <h2>PraxisMFA Premium</h2>
+
+  <p class="test-price">9,90 € <span>/ Monat</span></p>
+
+  <p>Testabonnement ohne echte Zahlung.</p>
+
+  <button id="test-checkout-button" type="button">
+    Testabonnement starten
+  </button>
+
+  <p id="test-checkout-message" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  const button = document.querySelector("#test-checkout-button");
+  const message = document.querySelector("#test-checkout-message");
+
+  button?.addEventListener("click", async () => {
+    if (!(button instanceof HTMLButtonElement)) return;
+    if (!(message instanceof HTMLElement)) return;
+
+    button.disabled = true;
+    button.textContent = "Checkout wird vorbereitet ...";
+    message.textContent = "";
+
+    try {
+      const response = await fetch("/api/checkout/", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.checkoutUrl) {
+        message.textContent =
+          data.error || "Checkout konnte nicht gestartet werden.";
+        return;
+      }
+
+      const url = new URL(data.checkoutUrl);
+
+      if (
+        url.protocol !== "https:" ||
+        url.hostname !== "checkout.stripe.com"
+      ) {
+        message.textContent = "Ungültige Checkout-Adresse.";
+        return;
+      }
+
+      window.location.assign(url.href);
+
+    } catch {
+      message.textContent = "Der Checkout ist derzeit nicht erreichbar.";
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Testabonnement starten";
+    }
+  });
+</script>
+
+<style>
+  .test-checkout {
+    max-width: 620px;
+    margin: 24px auto 36px;
+    padding: 28px;
+    border: 1px solid #efc9a5;
+    border-radius: 20px;
+    background: #fff;
+    text-align: center;
+  }
+
+  .test-label {
+    color: #a74d0a;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    margin: 12px 0;
+    font-size: 1.6rem;
+  }
+
+  .test-price {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  .test-price span {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  button {
+    background: #e67e22;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  #test-checkout-message {
+    color: #9c2828;
+  }
+</style>

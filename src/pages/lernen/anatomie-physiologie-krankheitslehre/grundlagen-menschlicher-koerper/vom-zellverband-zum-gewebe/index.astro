@@ -1,4 +1,6 @@
 ---
+import PraxisMFAFooter from "../../../../../components/PraxisMFAFooter.astro";
+import PraxisMFABrandLogo from "../../../../../components/PraxisMFABrandLogo.astro";
 const pageTitle = "Vom Zellverband zum Gewebe | PraxisMFA";
 const pageDescription =
   "Lerne die vier Grundgewebearten des menschlichen Körpers kennen und verstehe, wie Zellen gemeinsam Gewebe mit unterschiedlichen Aufgaben bilden.";
@@ -15,7 +17,7 @@ const pageDescription =
 
   <body>
     <header class="site-header">
-      <a class="brand" href="/">PraxisMFA</a>
+      <a class="brand" href="/"><PraxisMFABrandLogo /></a>
 
       <nav aria-label="Hauptnavigation">
         <a href="/lernen/">Lernen</a>
@@ -1059,5 +1061,6 @@ const pageDescription =
         }
       }
     </style>
-  </body>
+    <PraxisMFAFooter />
+</body>
 </html>
