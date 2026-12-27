@@ -425,4 +425,38 @@ a.featured-card:hover {
       padding: 80px 20px;
     }
   }
+
+  /* PraxisMFA: Mobile Fachweltkarten */
+  @media (max-width: 760px) {
+    .featured-worlds {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .featured-card {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .featured-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .featured-card-content {
+      min-width: 0;
+      padding: 18px;
+    }
+
+    .featured-card-content h3 {
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
+
 </style>
