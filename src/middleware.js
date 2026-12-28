@@ -5,14 +5,17 @@ import { istPremiumLektion } from "./lib/premium/katalog.js";
 import { createSupabaseServerClient } from "./lib/supabase/server.js";
 
 const SCHWINDEL_NOTFALL = "/praxisfaelle/schwindel-notfall/";
+const HYPOGLYKAEMIE = "/praxisfaelle/hypoglykaemie/";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const pathname = context.url.pathname.replace(/\/+$/, "") + "/";
 
-  const istSchwindelNotfall = pathname === SCHWINDEL_NOTFALL;
+  const istPraxisfallMitVorschau =
+    pathname === SCHWINDEL_NOTFALL ||
+    pathname === HYPOGLYKAEMIE;
   const istGeschuetzteLektion = istPremiumLektion(context.url.pathname);
 
-  if (!istGeschuetzteLektion && !istSchwindelNotfall) {
+  if (!istGeschuetzteLektion && !istPraxisfallMitVorschau) {
     return next();
   }
 
@@ -47,7 +50,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (!user) {
-    if (istSchwindelNotfall) {
+    if (istPraxisfallMitVorschau) {
       return next();
     }
 
@@ -102,7 +105,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   context.locals.premiumAccess = (subscriptions?.length || 0) > 0;
 
-  if (istSchwindelNotfall) {
+  if (istPraxisfallMitVorschau) {
     return next();
   }
 

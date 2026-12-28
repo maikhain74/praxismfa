@@ -3,12 +3,22 @@ import PraxisMFAFooter from "../../../components/PraxisMFAFooter.astro";
 import PraxisMFABrandLogo from "../../../components/PraxisMFABrandLogo.astro";
 import PraxisfallEngine from "../../../components/praxisfaelle/PraxisfallEngine.astro";
 import { hypoglykaemie } from "../../../lib/praxisfaelle/hypoglykaemie.js";
+import { erstelleFallvorschau } from "../../../lib/praxisfaelle/vorschau.js";
 
 export const prerender = false;
 
-if (!import.meta.env.DEV) {
-  return Astro.redirect("/praxis/", 302);
-}
+
+const isLoggedIn = Astro.locals.isLoggedIn === true;
+
+const hasPremiumAccess =
+  isLoggedIn && Astro.locals.premiumAccess === true;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.append("Vary", "Cookie");
+
+const sichtbarerFall = hasPremiumAccess
+  ? hypoglykaemie
+  : erstelleFallvorschau(hypoglykaemie, 3);
 
 const title = "Wiederkehrende Hypoglykämie";
 const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: Wiederkehrende Hypoglykämie bei einer Patientin mit Diabetes mellitus Typ 2.";
@@ -41,7 +51,37 @@ const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: 
         ← Zurück zu den Praxisfällen
       </a>
 
-      <PraxisfallEngine fall={hypoglykaemie} />
+      <img
+        class="fallbild"
+        src="/images/praxisfall-02-hypoglykaemie.png"
+        alt="Frau Berger im Gespräch mit einer MFA"
+        loading="eager"
+      />
+
+      {isLoggedIn ? (
+        <PraxisfallEngine
+          fall={sichtbarerFall}
+          premiumVorschau={!hasPremiumAccess}
+        />
+      ) : (
+        <section>
+          <h1>{hypoglykaemie.titel}</h1>
+          <p>{hypoglykaemie.beschreibung}</p>
+          <p>
+            Registriere dich kostenlos und bearbeite
+            die ersten drei interaktiven Aufgaben.
+          </p>
+          <div class="zugang-aktionen">
+            <a class="zugang-button zugang-primary" href="/registrieren/">
+              Kostenlos registrieren
+            </a>
+
+            <a class="zugang-button zugang-secondary" href="/anmelden/">
+              Bereits registriert? Anmelden
+            </a>
+          </div>
+        </section>
+      )}
     </main>
     <PraxisMFAFooter />
 </body>
@@ -110,6 +150,15 @@ const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: 
     padding-bottom: 120px;
   }
 
+  .fallbild {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 0 0 32px;
+  }
+
   .back-link {
     display: inline-block;
     margin: 48px 0 36px;
@@ -139,4 +188,56 @@ const description = "Interaktiver Praxisfall für Medizinische Fachangestellte: 
       width: calc(100% - 32px);
     }
   }
+
+  .zugang-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .zugang-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border: 1.5px solid #e67e22;
+    border-radius: 999px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .zugang-primary {
+    background: #e67e22;
+    color: #fff;
+  }
+
+  .zugang-primary:hover {
+    background: #c96a17;
+  }
+
+  .zugang-secondary {
+    background: #fff;
+    color: #a5520f;
+  }
+
+  .zugang-secondary:hover {
+    background: #fff4e8;
+  }
+
+  .zugang-button:focus-visible {
+    outline: 3px solid #a5520f;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .zugang-aktionen {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
 </style>

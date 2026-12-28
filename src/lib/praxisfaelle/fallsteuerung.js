@@ -58,14 +58,45 @@ export function beantworteAufgabe(
     throw new TypeError("Ungültiger Speicher.");
   }
 
-  const schluessel = aufgabenschluessel(fall.id, aufgabe.id, speicher);
+  const schluessel = aufgabenschluessel(
+    fall.id,
+    aufgabe.id,
+    speicher
+  );
 
   const vorhanden = speicher.getItem(schluessel);
 
   if (vorhanden !== null) {
+    const bisher = JSON.parse(vorhanden);
+
+    if (bisher.abgeschlossen === true) {
+      return {
+        gespeichert: false,
+        bewertung: bisher
+      };
+    }
+
+    const korrektur = bewerteAntwort(
+      aufgabe,
+      ausgewaehlteAntworten
+    );
+
+    const aktualisiert = {
+      ...bisher,
+      abgeschlossen: korrektur.korrekt,
+      falscheVersuche:
+        (bisher.falscheVersuche || 0) +
+        (korrektur.korrekt ? 0 : 1)
+    };
+
+    speicher.setItem(
+      schluessel,
+      JSON.stringify(aktualisiert)
+    );
+
     return {
-      gespeichert: false,
-      bewertung: JSON.parse(vorhanden)
+      gespeichert: true,
+      bewertung: aktualisiert
     };
   }
 
@@ -77,7 +108,8 @@ export function beantworteAufgabe(
   return speichereErstbewertung(
     speicher,
     schluessel,
-    bewertung
+    bewertung,
+    ausgewaehlteAntworten
   );
 }
 

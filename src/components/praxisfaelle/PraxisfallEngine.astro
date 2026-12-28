@@ -1,7 +1,7 @@
 ---
 import { pruefeFallkonfiguration } from "../../lib/praxisfaelle/konfigurationspruefung.js";
 
-const { fall } = Astro.props;
+const { fall, premiumVorschau = false } = Astro.props;
 
 const pruefung = pruefeFallkonfiguration(fall);
 
@@ -18,7 +18,11 @@ const erstePhase = fall.phasen.find(
 );
 ---
 
-<section class="praxisfall-engine" data-fall-id={fall.id}>
+<section
+  class="praxisfall-engine"
+  data-fall-id={fall.id}
+  data-premium-vorschau={premiumVorschau ? "true" : "false"}
+>
   <div class="engine-header">
     <p class="engine-eyebrow">
       Interaktiver Praxisfall
@@ -85,7 +89,9 @@ const erstePhase = fall.phasen.find(
 
     <form id="engine-answer-form">
       <div class="answer-options">
-        {ersteAufgabe.optionen.map(option => (
+        {(!["zuordnung", "richtig-falsch"].includes(ersteAufgabe.typ)
+            ? ersteAufgabe.optionen
+            : []).map(option => (
           <label class="answer-option">
             <input
               type={ersteAufgabe.typ === "single-choice" ? "radio" : "checkbox"}
@@ -109,6 +115,26 @@ const erstePhase = fall.phasen.find(
       </button>
     </form>
   </div>
+
+  {Array.isArray(fall.quellen) && fall.quellen.length > 0 && (
+    <details class="engine-quellen">
+      <summary>Fachquellen</summary>
+
+      {fall.quellenstand && (
+        <p>Geprüft am: {fall.quellenstand}</p>
+      )}
+
+      <ul>
+        {fall.quellen.map(quelle => (
+          <li>
+            <a href={quelle.url} target="_blank" rel="noopener noreferrer">
+              {quelle.titel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
 
   <script
     type="application/json"
@@ -142,6 +168,8 @@ const erstePhase = fall.phasen.find(
 
     const fall = JSON.parse(configElement.textContent);
     const speicher = window.localStorage;
+    const istPremiumVorschau =
+      root.dataset.premiumVorschau === "true";
 
     const form = root.querySelector("#engine-answer-form");
     const optionen = root.querySelector(".answer-options");
@@ -205,7 +233,7 @@ const erstePhase = fall.phasen.find(
         );
       }
 
-      for (const option of ermittleAntwortreihenfolge(aufgabe)) {
+      for (const option of sichtbareAntwortreihenfolge(aufgabe)) {
         const korrekt = richtige.has(option.id);
         const aktiv = gewaehlt?.has(option.id) || false;
 
@@ -256,7 +284,16 @@ const erstePhase = fall.phasen.find(
         kennzeichnung.style.fontSize = "0.85rem";
         kennzeichnung.style.margin = "0 0 6px";
 
-        const text = element("p", option.text);
+        const gruppe = aufgabe.gruppen?.find(
+          eintrag => eintrag.id === option.gruppeId
+        );
+
+        const text = element(
+          "p",
+          gruppe
+            ? `${gruppe.titel}: ${option.text}`
+            : option.text
+        );
         text.style.margin = "0";
         text.style.lineHeight = "1.6";
 
@@ -268,7 +305,20 @@ const erstePhase = fall.phasen.find(
       return review;
     }
 
-function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
+function zeigeKorrekturhinweis(aufgabe, bewertung) {
+      meldung.textContent =
+        "Deine erste Antwort wurde bewertet. " +
+        "Deine Auswahl ist noch nicht vollständig richtig. " +
+        "Bitte korrigiere deine Entscheidung.";
+
+      if (bewertung.falscheVersuche >= 2) {
+        meldung.textContent +=
+          " Zusätzlicher Hinweis: Prüfe die Frage und jede " +
+          "Antwortmöglichkeit noch einmal einzeln.";
+      }
+    }
+
+    function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
       form.hidden = false;
       optionen.hidden = true;
       form.querySelector('button[type="submit"]').hidden = true;
@@ -280,15 +330,17 @@ function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
         element(
           "h3",
           bewertung.korrekt
-            ? "Antwort richtig"
-            : "Antwort nicht richtig"
+              ? "Antwort richtig"
+              : Array.isArray(bewertung.ersteAuswahl)
+                ? "Jetzt richtig korrigiert"
+                : "Erste Antwort nicht richtig"
         )
       );
 
       bereich.appendChild(
         element(
           "p",
-          `Deine Punkte: ${bewertung.punkte} von ${aufgabe.maxPunkte}`
+          `Deine Punkte: ${String(bewertung.punkte).replace(".", ",")} von ${String(aufgabe.maxPunkte).replace(".", ",")}`
         )
       );
 
@@ -455,6 +507,18 @@ function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
       return gemischt;
     }
 
+    function sichtbareAntwortreihenfolge(aufgabe) {
+      if (["zuordnung", "richtig-falsch"].includes(aufgabe.typ)) {
+        return aufgabe.gruppen.flatMap(
+          gruppe => aufgabe.optionen.filter(
+            option => option.gruppeId === gruppe.id
+          )
+        );
+      }
+
+      return ermittleAntwortreihenfolge(aufgabe);
+    }
+
     function zeigeAufgabe(aufgabe) {
       angezeigteAufgabe = aufgabe;
 
@@ -509,14 +573,42 @@ function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
       optionen.hidden = false;
       form.querySelector('button[type="submit"]').hidden = false;
 
-      for (const option of ermittleAntwortreihenfolge(aufgabe)) {
+      const gruppenaufgabe =
+        ["zuordnung", "richtig-falsch"].includes(aufgabe.typ);
+
+      const gruppenContainer = new Map();
+
+      if (gruppenaufgabe) {
+        for (const gruppe of aufgabe.gruppen) {
+          const feld = document.createElement("fieldset");
+          feld.style.border = "1px solid #e4ddd6";
+          feld.style.borderRadius = "14px";
+          feld.style.padding = "18px";
+          feld.style.marginBottom = "12px";
+          feld.style.minWidth = "0";
+
+          const legende = element("legend", gruppe.titel);
+          legende.style.fontWeight = "700";
+          legende.style.padding = "0 8px";
+
+          feld.appendChild(legende);
+          optionen.appendChild(feld);
+          gruppenContainer.set(gruppe.id, feld);
+        }
+      }
+
+      for (const option of sichtbareAntwortreihenfolge(aufgabe)) {
         const label = element("label", undefined, "answer-option");
 
         const input = document.createElement("input");
-        input.type = aufgabe.typ === "single-choice"
-          ? "radio"
-          : "checkbox";
-        input.name = "engine-answer";
+        input.type =
+          aufgabe.typ === "single-choice" || gruppenaufgabe
+            ? "radio"
+            : "checkbox";
+
+        input.name = gruppenaufgabe
+          ? `engine-answer-${option.gruppeId}`
+          : "engine-answer";
         input.value = option.id;
 
         label.style.display = "flex";
@@ -564,11 +656,21 @@ function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
           );
         });
 
-        optionen.appendChild(label);
+        const ziel = gruppenaufgabe
+          ? gruppenContainer.get(option.gruppeId)
+          : optionen;
+
+        ziel.appendChild(label);
       }
 
       if (bewertung?.abgeschlossen === true) {
-        zeigeBewertung(aufgabe, bewertung);
+        zeigeBewertung(
+          aufgabe,
+          bewertung,
+          bewertung.ersteAuswahl ?? null
+        );
+      } else if (bewertung) {
+        zeigeKorrekturhinweis(aufgabe, bewertung);
       }
     }
 
@@ -577,6 +679,58 @@ function zeigeBewertung(aufgabe, bewertung, auswahl = null) {
 
       if (!status.abgeschlossen) {
         zeigeAktuellenStand();
+        return;
+      }
+
+      if (istPremiumVorschau) {
+        phase.textContent = "Kostenlose Vorschau abgeschlossen";
+
+        fortschrittLabel.textContent =
+          `${fall.aufgaben.length} von ${fall.aufgaben.length} Aufgaben`;
+
+        balken.style.width = "100%";
+        progressTrack.setAttribute("aria-valuenow", "100");
+
+        titel.hidden = true;
+        frage.hidden = true;
+        kontext.hidden = true;
+        form.hidden = true;
+
+        aufgabenbereich
+          .querySelectorAll(".engine-result-content")
+          .forEach(element => element.remove());
+
+        const bereich = element(
+          "div",
+          undefined,
+          "engine-result-content"
+        );
+
+        bereich.appendChild(
+          element("h3", "Du hast die kostenlose Ersteinschätzung abgeschlossen.")
+        );
+
+        bereich.appendChild(
+          element(
+            "p",
+            "Mit Premium kannst du den vollständigen Patientenfall weiterbearbeiten."
+          )
+        );
+
+        const link = element(
+          "a",
+          "Premium freischalten",
+          "engine-button"
+        );
+
+        link.href = "/premium/?hinweis=zugriff";
+        link.style.display = "inline-block";
+        link.style.textDecoration = "none";
+        link.style.marginTop = "16px";
+
+        bereich.appendChild(link);
+        aufgabenbereich.appendChild(bereich);
+
         return;
       }
 
@@ -646,7 +800,7 @@ try {
       ergebnisbereich.appendChild(
         element(
           "p",
-          `Erreichte Punkte: ${ergebnis.erreichtePunkte} von ${ergebnis.maximalpunkte}`
+          `Erreichte Punkte: ${String(ergebnis.erreichtePunkte).replace(".", ",")} von ${String(ergebnis.maximalpunkte).replace(".", ",")}`
         )
       );
 
@@ -669,7 +823,7 @@ try {
       if (ergebnis.sicherheitskritischeFehler > 0) {
         rueckmeldung =
           "Achtung: In diesem Praxisfall wurden sicherheitskritische Fehler festgestellt. Bitte überprüfe die betreffenden Entscheidungen.";
-      } else if (ergebnis.prozent === 100) {
+      } else if (ergebnis.erreichtePunkte === ergebnis.maximalpunkte) {
         rueckmeldung =
           "Sehr gutes Ergebnis. Du hast alle Aufgaben korrekt beantwortet.";
       } else if (ergebnis.prozent >= 80) {
@@ -686,6 +840,18 @@ try {
       feedback.style.fontWeight = "600";
 
       ergebnisbereich.appendChild(feedback);
+
+      const bewertungshinweis = element(
+        "p",
+        "Die Punktzahl basiert auf deinen ersten bewerteten Antworten. " +
+        "Spätere Korrekturen verändern die ursprüngliche Bewertung nicht. " +
+        "Diese Auswertung ist eine Lernstandsrückmeldung und keine offizielle Prüfungsnote."
+      );
+
+      bewertungshinweis.style.lineHeight = "1.7";
+      bewertungshinweis.style.marginTop = "16px";
+
+      ergebnisbereich.appendChild(bewertungshinweis);
 
       const historie = leseVersuchshistorie(
         speicher,
@@ -729,7 +895,7 @@ try {
           });
 
           listenpunkt.textContent =
-            `${datum}: ${eintrag.punkte} von ${eintrag.maximalpunkte} Punkten (${prozent} %), sicherheitskritische Fehler: ${eintrag.sicherheitskritischeFehler}`;
+            `${datum}: ${String(eintrag.punkte).replace(".", ",")} von ${String(eintrag.maximalpunkte).replace(".", ",")} Punkten (${prozent} %), sicherheitskritische Fehler: ${eintrag.sicherheitskritischeFehler}`;
 
           liste.appendChild(listenpunkt);
         }
@@ -806,6 +972,17 @@ try {
       }
 
       try {
+        if (
+          ["zuordnung", "richtig-falsch"].includes(
+            angezeigteAufgabe.typ
+          ) &&
+          ausgewaehlt.length !== angezeigteAufgabe.gruppen.length
+        ) {
+          meldung.textContent =
+            "Bitte beantworte zuerst alle Antwortgruppen.";
+          return;
+        }
+
         const ergebnis = beantworteAufgabe(
           speicher,
           fall,
@@ -813,11 +990,18 @@ try {
           ausgewaehlt
         );
 
-        zeigeBewertung(
-          angezeigteAufgabe,
-          ergebnis.bewertung,
-          ausgewaehlt
-        );
+        if (ergebnis.bewertung.abgeschlossen === true) {
+          zeigeBewertung(
+            angezeigteAufgabe,
+            ergebnis.bewertung,
+            ergebnis.bewertung.ersteAuswahl ?? null
+          );
+        } else {
+          zeigeKorrekturhinweis(
+            angezeigteAufgabe,
+            ergebnis.bewertung
+          );
+        }
       } catch (fehler) {
         meldung.textContent =
           "Die Antwort konnte nicht gespeichert werden.";
@@ -981,5 +1165,27 @@ try {
     .engine-task {
       padding: 20px;
     }
+  }
+  .engine-quellen {
+    margin-top: 40px;
+    padding: 22px;
+    border: 1px solid #e4ddd6;
+    border-radius: 14px;
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  .engine-quellen summary {
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .engine-quellen a {
+    color: #a5520f;
+    overflow-wrap: anywhere;
+  }
+
+  .engine-quellen li {
+    margin-bottom: 10px;
   }
 </style>

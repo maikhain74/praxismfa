@@ -2,7 +2,7 @@
 import PraxisMFAFooter from "../../../components/PraxisMFAFooter.astro";
 import PraxisMFABrandLogo from "../../../components/PraxisMFABrandLogo.astro";
 import PraxisfallEngine from "../../../components/praxisfaelle/PraxisfallEngine.astro";
-import { musterfall } from "../../../lib/praxisfaelle/musterfall.js";
+import { musterfall, gruppenTestfall } from "../../../lib/praxisfaelle/musterfall.js";
 
 export const prerender = false;
 
@@ -41,7 +41,7 @@ const description = "Testseite für die wiederverwendbare PraxisMFA-Engine.";
         ← Zurück zu den Praxisfällen
       </a>
 
-      <PraxisfallEngine fall={musterfall} />
+      <PraxisfallEngine fall={Astro.url.searchParams.get("test") === "gruppen" ? gruppenTestfall : musterfall} />
     </main>
     <PraxisMFAFooter />
 </body>

@@ -1,4 +1,60 @@
 export const hypoglykaemie = {
+  quellenstand: "28.12.2026",
+  quellen: [
+  {
+    "titel": "ERC: European Resuscitation Council Guidelines 2025, First Aid",
+    "url": "https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"
+  },
+  {
+    "titel": "GRC: Reanimation 2025, Leitlinien kompakt",
+    "url": "https://www.grc-org.de/files/Contentpages/document/251217_TB_Reanimation.pdf"
+  },
+  {
+    "titel": "ADA: Standards of Care in Diabetes 2026, Kapitel 6",
+    "url": "https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S132/848848/dc26s006.pdf"
+  },
+  {
+    "titel": "American Heart Association und American Red Cross: First Aid Guidelines 2024",
+    "url": "https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines"
+  },
+  {
+    "titel": "DDG: S2e-Leitlinie Diabetes und Straßenverkehr, Version 2.1",
+    "url": "https://register.awmf.org/assets/guidelines/057-026l_S2e_Diabetes-und-Strassenverkehr_2026-08.pdf"
+  },
+  {
+    "titel": "Glimepirid-ratiopharm: Offizielle Fachinformation",
+    "url": "https://www.ratiopharm.de/produkte/details/glimepirid-ratiopharm-2-mg-tabletten-pzn-1054860/"
+  },
+  {
+    "titel": "KMK: Rahmenlehrplan Medizinische Fachangestellte",
+    "url": "https://www.kmk.org/fileadmin/Dateien/pdf/Bildung/BeruflicheBildung/rlp/MedizinischerFA.pdf"
+  },
+  {
+    "titel": "MedFAngAusbV: Ausbildungsrahmenplan, Anlage 1",
+    "url": "https://www.gesetze-im-internet.de/medfangausbv/anlage_1.html"
+  },
+  {
+    "titel": "KBV: Delegation ärztlicher Leistungen, Anlage 24 BMV-Ä",
+    "url": "https://www.kbv.de/documents/infothek/rechtsquellen/bundesmantelvertrag/anlage-24-delegation/24_Delegation.pdf"
+  },
+  {
+    "titel": "WHO: SBAR Handover Tool",
+    "url": "https://cdn-auth-cms.who.int/media-aut/docs/default-source/integrated-health-services-%28ihs%29/csy/ect/ect-pocket-guide-%28a5%29.pdf#page=14"
+  },
+  {
+    "titel": "Feuerwehr Bremen: Strukturierte Patientenübergabe nach ISBAR, Bremer Fibel 2024",
+    "url": "https://www.feuerwehr.bremen.de/sixcms/media.php/13/Bremer_Fibel_2024_Auflage_14.pdf#page=13"
+  },
+  {
+    "titel": "BGB § 630d: Einwilligung",
+    "url": "https://www.gesetze-im-internet.de/bgb/__630d.html"
+  },
+  {
+    "titel": "BGB § 630f: Dokumentation der Behandlung",
+    "url": "https://www.gesetze-im-internet.de/bgb/__630f.html"
+  }
+],
+
   id: "hypoglykaemie-02",
 
   titel: "Wiederkehrende Hypoglykämie",
@@ -310,7 +366,7 @@ export const hypoglykaemie = {
         },
         {
             "id": "c",
-            "text": "Die weitere Überwachung und gegebenenfalls erneute Blutzuckerkontrollen mit der Ärztin abstimmen."
+            "text": "Die weitere Überwachung und gegebenenfalls erneute Blutzuckerkontrollen mit der Ärztin abstimmen und bei sicherer Schluckfähigkeit eine geeignete Mahlzeit nach ärztlicher Vorgabe unterstützen."
         },
         {
             "id": "d",
@@ -336,7 +392,7 @@ export const hypoglykaemie = {
         "b",
         "f"
     ],
-    "erklaerung": "Der Blutzucker ist auf 108 mg/dl angestiegen und die Beschwerden haben nachgelassen. Dennoch kann die Wirkung von Glimepirid anhalten und erneut eine Hypoglykämie verursachen. Deshalb sind Dokumentation, ärztlich abgestimmte Überwachung und Information über das Rückfallrisiko erforderlich. Eine eigenmächtige Dosisänderung oder Entlassung ist nicht zulässig.",
+    "erklaerung": "Der Blutzucker ist auf 108 mg/dl angestiegen und die Beschwerden haben nachgelassen. Dennoch kann die Wirkung von Glimepirid anhalten und erneut eine Hypoglykämie verursachen. Deshalb sind Dokumentation, ärztlich abgestimmte Überwachung und Information über das Rückfallrisiko erforderlich. Nach erfolgreicher Akutbehandlung sollte bei sicherer Schluckfähigkeit eine geeignete Mahlzeit angeboten werden, um einem erneuten Blutzuckerabfall vorzubeugen. Dies ersetzt unter Glimepirid nicht die weitere medizinische Überwachung. Eine eigenmächtige Dosisänderung oder Entlassung ist nicht zulässig.",
     "zusatzinformationen": "Blutzuckerverlauf: 09:14 Uhr, 52 mg/dl. 09:31 Uhr, 108 mg/dl."
 },
 {
@@ -391,7 +447,7 @@ export const hypoglykaemie = {
     "optionen": [
         {
             "id": "a",
-            "text": "Die Ärztin unverzüglich über die erneute Hypoglykämie und die veränderte Bewusstseinslage informieren."
+            "text": "Die Ärztin unverzüglich über die erneute Hypoglykämie und die veränderte Bewusstseinslage informieren. Bei fehlender sicherer Schluckfähigkeit, weiterer Bewusstseinsverschlechterung oder ausbleibender Besserung unverzüglich den Rettungsdienst alarmieren beziehungsweise alarmieren lassen."
         },
         {
             "id": "b",
@@ -425,7 +481,7 @@ export const hypoglykaemie = {
         "c",
         "f"
     ],
-    "erklaerung": "Die erneute Hypoglykämie und zunehmende Verlangsamung erfordern unverzügliche ärztliche Unterstützung und erneute Beurteilung von Bewusstsein, Atmung und Schluckfähigkeit. Ohne gesicherte Schluckfähigkeit darf nichts oral verabreicht werden. Eine weitere Verschlechterung kann sofortige Notfallmaßnahmen erforderlich machen.",
+    "erklaerung": "Die erneute Hypoglykämie und zunehmende Verlangsamung erfordern unverzügliche ärztliche Unterstützung und erneute Beurteilung von Bewusstsein, Atmung und Schluckfähigkeit. Ohne gesicherte Schluckfähigkeit darf nichts oral verabreicht werden. Bei fehlender sicherer Schluckfähigkeit, weiterer Bewusstseinsverschlechterung oder ausbleibender Besserung dürfen die Notfallversorgung und die Alarmierung des Rettungsdienstes über 112 nicht verzögert werden.",
     "zusatzinformationen": "Blutzuckerverlauf:\n09:14 Uhr: 52 mg/dl\n09:31 Uhr: 108 mg/dl\n09:55 Uhr: 58 mg/dl"
 },
 {
@@ -578,7 +634,7 @@ export const hypoglykaemie = {
         },
         {
             "id": "b",
-            "text": "Sofort Hilfe und die Ärztin hinzurufen, den Rettungsdienst über die akute Verschlechterung informieren lassen, Ansprechbarkeit und Atmung überprüfen und die Patientin entsprechend ihrem Zustand sichern. Keine orale Gabe."
+            "text": "Sofort Hilfe und die Ärztin hinzurufen, den Rettungsdienst über die akute Verschlechterung informieren lassen, Ansprechbarkeit, freie Atemwege und normale Atmung überprüfen und die Patientin entsprechend ihrem Zustand sichern. Keine orale Gabe."
         },
         {
             "id": "c",
@@ -598,7 +654,7 @@ export const hypoglykaemie = {
         "c",
         "d"
     ],
-    "erklaerung": "Die akute Bewusstseinsverschlechterung erfordert sofortige Hilfe, erneute Kontrolle von Ansprechbarkeit und Atmung und eine zustandsgerechte Sicherung der Patientin. Ohne sichere Schluckfähigkeit darf nichts oral gegeben werden. Die ärztliche Akutbehandlung erfolgt durch entsprechend befugtes und qualifiziertes Personal."
+    "erklaerung": "Die akute Bewusstseinsverschlechterung erfordert sofortige Hilfe, erneute Kontrolle von Ansprechbarkeit und Atmung und eine zustandsgerechte Sicherung der Patientin. Ohne sichere Schluckfähigkeit darf nichts oral gegeben werden. Bei deutlich eingeschränkter Ansprechbarkeit, normaler Atmung und fehlenden Hinweisen auf ein Trauma ist bei nicht erforderlicher sofortiger Reanimation die stabile Seitenlage angezeigt. Die Atmung muss fortlaufend überprüft werden. Bei fehlender normaler Atmung sind unverzüglich Wiederbelebungsmaßnahmen einzuleiten und ein AED bereitzustellen. Die ärztliche Akutbehandlung erfolgt durch entsprechend befugtes und qualifiziertes Personal."
 },
 {
     "id": "aufgabe-14",

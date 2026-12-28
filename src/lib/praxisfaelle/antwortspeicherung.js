@@ -1,4 +1,4 @@
-export function speichereErstbewertung(speicher, schluessel, bewertung) {
+export function speichereErstbewertung(speicher, schluessel, bewertung, auswahl) {
   if (
     !speicher ||
     typeof speicher.getItem !== "function" ||
@@ -31,11 +31,17 @@ export function speichereErstbewertung(speicher, schluessel, bewertung) {
     throw new Error("Ungültige Erstbewertung.");
   }
 
+  if (!Array.isArray(auswahl) || auswahl.length === 0) {
+    throw new Error("Ungültige Erstantwort.");
+  }
+
   const erstbewertung = {
-    abgeschlossen: true,
+    abgeschlossen: bewertung.korrekt,
     punkte: bewertung.punkte,
     korrekt: bewertung.korrekt,
-    sicherheitskritisch: bewertung.sicherheitskritisch
+    sicherheitskritisch: bewertung.sicherheitskritisch,
+    ersteAuswahl: [...auswahl],
+    falscheVersuche: bewertung.korrekt ? 0 : 1
   };
 
   speicher.setItem(

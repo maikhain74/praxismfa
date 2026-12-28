@@ -1,3 +1,8 @@
+import {
+  pruefeTeilpunkte,
+  pruefeGruppenaufgabe
+} from "./antwortbewertung.js";
+
 export function pruefeFallkonfiguration(fall) {
   const fehler = [];
 
@@ -33,7 +38,12 @@ export function pruefeFallkonfiguration(fall) {
 
   const aufgabenIds = new Set();
   const phasenIds = new Set();
-  const erlaubteTypen = new Set(["single-choice", "multiple-choice"]);
+  const erlaubteTypen = new Set([
+    "single-choice",
+    "multiple-choice",
+    "zuordnung",
+    "richtig-falsch"
+  ]);
 
   fall.phasen.forEach((phase, index) => {
     const nummer = index + 1;
@@ -199,6 +209,18 @@ export function pruefeFallkonfiguration(fall) {
       fehler.push(
         `Aufgabe ${nummer}: Multiple-Choice benötigt mindestens zwei richtige Antworten.`
       );
+    }
+
+    const gruppenfehler = pruefeGruppenaufgabe(aufgabe);
+
+    if (gruppenfehler) {
+      fehler.push(`Aufgabe ${nummer}: ${gruppenfehler}`);
+    }
+
+    const teilpunktfehler = pruefeTeilpunkte(aufgabe);
+
+    if (teilpunktfehler) {
+      fehler.push(`Aufgabe ${nummer}: ${teilpunktfehler}`);
     }
 
     if (aufgabe.kritischeAntworten !== undefined) {
