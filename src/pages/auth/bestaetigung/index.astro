@@ -1,6 +1,50 @@
 ---
 import PraxisMFAFooter from "../../../components/PraxisMFAFooter.astro";
+import { createSupabaseServerClient } from "../../../lib/supabase/server.js";
+
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("Referrer-Policy", "no-referrer");
+Astro.response.headers.append("Vary", "Cookie");
+
 const title = "E-Mail bestätigen | PraxisMFA";
+
+const tokenHash = Astro.url.searchParams.get("token_hash");
+const tokenType = Astro.url.searchParams.get("type");
+
+let serverMessage = "";
+
+if (tokenHash !== null) {
+  if (!tokenHash || tokenType !== "email") {
+    serverMessage = "Der Bestätigungslink ist ungültig.";
+  } else {
+    try {
+      const supabase = createSupabaseServerClient(Astro);
+
+      const { error } = await supabase.auth.verifyOtp({
+        token_hash: tokenHash,
+        type: "email",
+      });
+
+      if (error) {
+        serverMessage =
+          "Die E-Mail-Bestätigung konnte nicht abgeschlossen werden. Der Link ist möglicherweise abgelaufen oder wurde bereits verwendet.";
+      } else {
+        serverMessage =
+          "Deine E-Mail wurde bestätigt. Du kannst dich jetzt anmelden.";
+
+        await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+      }
+    } catch {
+      if (!serverMessage) {
+        serverMessage =
+          "Bei der E-Mail-Bestätigung ist ein Fehler aufgetreten. Bitte versuche es später erneut.";
+      }
+    }
+  }
+}
+
 ---
 
 <!doctype html>
@@ -27,7 +71,7 @@ const title = "E-Mail bestätigen | PraxisMFA";
         <h1>E-Mail-Bestätigung</h1>
 
         <p id="confirmation-message" role="status" aria-live="polite">
-          Deine E-Mail-Bestätigung wird verarbeitet ...
+          {serverMessage || "Deine E-Mail-Bestätigung wird verarbeitet ..."}
         </p>
 
         <a class="login-button" href="/anmelden/">
@@ -43,6 +87,16 @@ const title = "E-Mail bestätigen | PraxisMFA";
 
       async function processConfirmation() {
         if (!(message instanceof HTMLElement)) return;
+
+        if (new URLSearchParams(window.location.search).has("token_hash")) {
+          window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+          );
+          return;
+        }
+
 
         const params = new URLSearchParams(window.location.search);
         const hash = new URLSearchParams(window.location.hash.slice(1));
